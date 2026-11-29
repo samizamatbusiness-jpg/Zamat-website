@@ -3485,6 +3485,36 @@ render();renderBrand();
 #zCF .cfnr{display:flex;gap:8px;margin-top:8px}
 #zCF .cfnr input{flex:1}
 #zCF .busy{position:sticky;top:0;z-index:2;background:var(--orgbg);color:var(--org);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700;margin-bottom:10px}
+#zCF .cfh{background:linear-gradient(135deg,#21457f,#12264B)!important;color:#fff!important}
+#zCF .cfh b{text-align:center;padding-right:38px}
+#zCF .cfhero{margin:-14px -14px 0;padding:6px 18px 26px;background:linear-gradient(160deg,#21457f 0%,#12264B 100%);color:#fff;text-align:center;border-radius:0 0 28px 28px;position:relative}
+#zCF .cfav2{width:76px;height:76px;margin:4px auto 10px;border-radius:50%;display:grid;place-items:center;font-size:27px;font-weight:800;letter-spacing:.5px;color:#12264B;background:linear-gradient(135deg,#F3D58A,#C8961E);box-shadow:0 0 0 4px rgba(255,255,255,.12),0 10px 24px -8px rgba(0,0,0,.45)}
+#zCF .cfhero h3{margin:0;font-size:21px;font-weight:800;color:#fff;letter-spacing:.2px}
+#zCF .cfchips{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+#zCF .cfchips span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.9)}
+#zCF .cfqa{display:flex;justify-content:center;gap:22px;margin-top:18px}
+#zCF .cfqa a{display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.88);text-decoration:none;font-size:12px;font-weight:600}
+#zCF .cfqa a span{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);color:#fff}
+#zCF .cfst{display:grid;grid-template-columns:repeat(4,1fr);margin:-14px 4px 14px;background:var(--card);border:1px solid var(--bd);border-radius:18px;box-shadow:0 10px 28px -14px rgba(10,25,50,.35);position:relative;z-index:1;padding:12px 4px}
+#zCF .cfst div{text-align:center;border-inline-start:1px solid var(--bd);min-width:0;padding:0 2px}#zCF .cfst div:first-child{border:0}
+#zCF .cfst b{display:block;font-size:15.5px;font-weight:800;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#zCF .cfst span{font-size:11px;color:var(--mu);font-weight:600}
+#zCF .cfg2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+#zCF .cff2{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px;min-height:0;text-align:start;background:var(--card);border:1px solid var(--bd);border-radius:16px;box-shadow:var(--shadow,none);color:var(--tx)}
+#zCF .cff2 .fi{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:var(--fc)}
+#zCF .cff2 .ft b{display:block;font-size:14px;font-weight:700;line-height:1.25}
+#zCF .cff2 .ft small{display:block;font-size:12px;color:var(--mu);font-weight:500;margin-top:2px}
+#zCF .cff2 em{position:absolute;top:12px;right:12px;font-style:normal;font-size:11.5px;font-weight:800;min-width:22px;height:22px;padding:0 6px;border-radius:11px;display:grid;place-items:center;background:var(--fc);color:#fff}
+#zCF .cff2.add{border-style:dashed;justify-content:center;align-items:center;text-align:center;color:var(--mu);background:transparent;box-shadow:none}
+#zCF .cff2.add .fi{background:var(--soft,var(--bg));color:var(--mu)}
+#zCF .cfs{font-size:12px;letter-spacing:1px;margin:18px 4px 10px}
+#zCF .cfh2{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--mu)}
+#zCF .cfadd{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:10px;min-height:44px;border-radius:12px;font-size:14.5px}
+#zCF .cfu button{display:flex;align-items:center;justify-content:center;gap:8px}
+#zCF .cfe{display:flex;flex-direction:column;align-items:center;gap:6px;padding:34px 16px}
+#zCF .cfe b{color:var(--tx);font-size:15px}
+#zCF .cfei{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;margin-bottom:6px}
+#zCF .cfi{border-radius:14px}
 #zCFv{position:fixed;inset:0;z-index:90;background:#05080f;display:none;flex-direction:column;color:#fff}
 #zCFv.on{display:flex}
 #zCFv .vh{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px}
@@ -3506,9 +3536,23 @@ render();renderBrand();
 <script>
 /* ---- Client File: one file per client, with folders of documents and dated notes ---- */
 (()=>{
-  const DEF=[{id:"id",n:"Personal documents",i:"🪪",h:"ID, passport, civil record"},{id:"car",n:"Car documents",i:"🚗",h:"Registration, car photos, mechanic"},
-    {id:"pol",n:"Policy documents",i:"📄",h:"Signed policies and contracts"},{id:"clm",n:"Claims & accidents",i:"💥",h:"Accident reports, photos, repairs"},
-    {id:"pay",n:"Receipts",i:"🧾",h:"Payment receipts"},{id:"oth",n:"Other",i:"🗂️",h:"Anything else"}];
+  const DEF=[{id:"id",n:"Personal documents",i:"🪪",ic:"id",c:"#2F6FD6",h:"ID, passport, civil record"},{id:"car",n:"Car documents",i:"🚗",ic:"car",c:"#0E9488",h:"Registration, car photos, mechanic"},
+    {id:"pol",n:"Policy documents",i:"📄",ic:"doc",c:"#5B4FD6",h:"Signed policies and contracts"},{id:"clm",n:"Claims & accidents",i:"💥",ic:"alert",c:"#D64545",h:"Accident reports, photos, repairs"},
+    {id:"pay",n:"Receipts",i:"🧾",ic:"receipt",c:"#16A34A",h:"Payment receipts"},{id:"oth",n:"Other",i:"🗂️",ic:"folder",c:"#64748B",h:"Anything else"}];
+  const ICP={id:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10h4M14.5 13.5h3"/>',
+    car:'<path d="M5 16V11.5L6.8 7a2 2 0 0 1 1.9-1.3h6.6A2 2 0 0 1 17.2 7L19 11.5V16"/><path d="M3.5 12h17M5 16h14v2.2a.8.8 0 0 1-.8.8h-1.4a.8.8 0 0 1-.8-.8V16M8 16v2.2a.8.8 0 0 1-.8.8H5.8a.8.8 0 0 1-.8-.8V16"/><circle cx="7.6" cy="14" r=".6"/><circle cx="16.4" cy="14" r=".6"/>',
+    doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+    alert:'<path d="M12 3 2.8 19a1 1 0 0 0 .9 1.5h16.6a1 1 0 0 0 .9-1.5z"/><path d="M12 9.5v4.5M12 17.2v.1"/>',
+    receipt:'<path d="M6 3h12v18l-2.2-1.5L13.6 21l-1.6-1.5L10.4 21l-2.2-1.5L6 21z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/>',
+    folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    note:'<path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8.5 12h7M8.5 15.5h5"/>',
+    phone:'<path d="M6.6 3.8 9 3.3l1.6 4-2 1.3a11 11 0 0 0 6.8 6.8l1.3-2 4 1.6-.5 2.4A2 2 0 0 1 18.2 19 15.5 15.5 0 0 1 5 5.8a2 2 0 0 1 1.6-2z"/>',
+    wa:'<path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6z"/><path d="M9.2 8.6c.3 2.6 2.4 4.9 5.2 5.4l1-1.1-1.6-.9-.8.7a4 4 0 0 1-2.3-2.3l.7-.8-.9-1.6z"/>',
+    edit:'<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+    cam:'<path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/>',
+    up:'<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
+    plus:'<path d="M12 5v14M5 12h14"/>'};
+  const ico=(k,sz)=>`<svg viewBox="0 0 24 24" width="${sz||22}" height="${sz||22}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICP[k]||ICP.folder}</svg>`;
   let files=[],notes=[],extra=[],ck=null,fold=null,cur=null,busy=0,bound=false,clr=false,back=false;
   const E=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const G=id=>document.getElementById(id);
@@ -3535,36 +3579,40 @@ render();renderBrand();
         (l.length?l.map(n=>`<div class="cfn"><div class="nh">${E(nd(n.d))}<span><button type="button" data-cfne="${E(n.id)}">Edit</button><button type="button" data-cfnd="${E(n.id)}">Delete</button></span></div><p>${E(n.txt)}</p></div>`).join(""):`<div class="cfe">No notes yet. Write the first one below — what you talked about, what he asked for, what to do next.</div>`)+
         `<div class="cfc" style="margin-top:12px"><textarea id="cfNt" rows="3" placeholder="Write a note…"></textarea><div class="cfnr"><input type="date" id="cfNd" value="${tday()}"><button type="button" id="cfNs">Save note</button></div></div>`;
       if(keep){G("cfNt").value=keep[0];G("cfNd").value=keep[1]}else setTimeout(()=>{B.scrollTop=B.scrollHeight},0);return}
-    if(fold){const F=fOf(fold),l=myFiles(fold);head(F.i+" "+F.n,I.name);
+    if(fold){const F=fOf(fold),l=myFiles(fold);head(F.n,I.name);
       let pol="";
       if(fold==="pol"&&I.pol.length){pol=`<div class="cfc"><div class="cfs" style="margin-top:0">Policies in Zamat</div>${(typeof sortPols==="function"?sortPols(I.pol.slice()):I.pol).map(r=>`<div class="cfpol"><div><b>${E((typeof typeOf==="function"?typeOf(r):r.type)||"Policy")}${r.policy?" · No. "+E(r.policy):""}</b><div class="mu">${E([r.company,(typeof fmtD==="function"?fmtD(r.start)+" → "+fmtD(r.expiry):"")].filter(Boolean).join(" · "))}${typeof isCanc==="function"&&isCanc(r)?" · Canceled":""}</div></div>${r.fileId?`<a href="/_blob/${E(r.fileId)}" target="_blank" rel="noopener">Open doc</a>`:""}</div>`).join("")}</div>`}
-      B.innerHTML=bz+`<div class="cfu"><button type="button" id="cfTake">📷 Take photo</button><button type="button" class="g" id="cfUp">⬆️ Upload file</button></div>`+pol+
-        (l.length?tiles(l):`<div class="cfe">Empty folder.<br>${E(F.h||"Take a photo or upload a PDF.")}</div>`)+
+      B.innerHTML=bz+`<div class="cfu"><button type="button" id="cfTake">${ico("cam",20)}Take photo</button><button type="button" class="g" id="cfUp">${ico("up",20)}Upload file</button></div>`+pol+
+        (l.length?tiles(l):`<div class="cfe"><span class="cfei" style="color:${F.c||"#64748B"};background:${(F.c||"#64748B")}1a">${ico(F.ic,30)}</span><b>This folder is empty</b>${E(F.h||"Take a photo or upload a PDF.")}</div>`)+
         (DEF.some(d=>d.id===fold)?"":`<div style="text-align:center;margin-top:18px"><button type="button" class="d" id="cfFDel" style="min-height:0;padding:6px 12px;font-size:12.5px">Delete this folder</button></div>`);
       return}
-    head("Client file",I.pins.length?"PIN "+I.pins.join(", "):"");
-    const all=myFiles(),w=wa(I.phone),nn=myNotes().length;
-    B.innerHTML=bz+`<div class="cfc"><div class="cfp"><div class="cfav">${E((I.name||"?").charAt(0).toUpperCase())}</div><div style="min-width:0"><h3>${E(I.name)}</h3><div class="mu">${I.phone?E(I.phone)+" · ":""}${I.pol.length} polic${I.pol.length===1?"y":"ies"} · ${I.act} active</div></div></div>
-      <div class="cfa">${I.phone?`<a href="tel:${E(I.phone.replace(/[^\d+]/g,""))}">📞 Call</a>${w?`<a href="${E(w)}" target="_blank" rel="noopener">💬 WhatsApp</a>`:""}`:""}<a href="#" data-cfact="edit">✏️ Edit</a></div></div>
+    head("Client file","");
+    const all=myFiles(),w=wa(I.phone),nn=myNotes().length,P=I.pol.filter(r=>isAct(r)),prem=P.reduce((a,r)=>a+(Number(r.premium)||0),0),owe=P.reduce((a,r)=>a+(r.premium!=null?Math.max(0,Number(r.premium)-paidOf(r)):0),0);
+    const ini=(I.name||"?").trim().split(/\s+/).slice(0,2).map(x=>x.charAt(0).toUpperCase()).join("");
+    const tile=(id,f,n,lbl)=>`<button type="button" class="cff2" data-cff="${E(id)}" style="--fc:${f.c||"#1F3B68"}"><span class="fi" style="background:${(f.c||"#1F3B68")}1a">${ico(f.ic||"folder")}</span><span class="ft"><b>${E(f.n)}</b><small>${lbl}</small></span>${n?`<em>${n}</em>`:""}</button>`;
+    B.innerHTML=bz+`<div class="cfhero"><div class="cfav2">${E(ini)}</div><h3>${E(I.name)}</h3>
+      <div class="cfchips">${I.pins.length?`<span>PIN ${E(I.pins.join(", "))}</span>`:""}${I.phone?`<span>${E(I.phone)}</span>`:""}</div>
+      <div class="cfqa">${I.phone?`<a href="tel:${E(I.phone.replace(/[^\d+]/g,""))}"><span>${ico("phone",20)}</span>Call</a>${w?`<a href="${E(w)}" target="_blank" rel="noopener"><span>${ico("wa",20)}</span>WhatsApp</a>`:""}`:""}<a href="#" data-cfact="edit"><span>${ico("edit",20)}</span>Edit</a></div></div>
+      <div class="cfst"><div><b>${I.pol.length}</b><span>Policies</span></div><div><b style="color:var(--grn)">${I.act}</b><span>Active</span></div><div><b>${prem.usd()}</b><span>Premium</span></div><div><b style="color:${owe>0?"var(--org)":"var(--tx)"}">${owe.usd()}</b><span>Owes</span></div></div>
       ${polBox(I)}
-      <div class="cfg">${folders().map(f=>{const n=myFiles(f.id).length+(f.id==="pol"?I.pol.filter(r=>r.fileId).length:0);return `<button type="button" class="cff" data-cff="${E(f.id)}"><i>${E(f.i||"📁")}</i><b>${E(f.n)}</b><span>${n?n+" file"+(n===1?"":"s"):"Empty"}</span></button>`}).join("")}
-      <button type="button" class="cff" data-cff="notes"><i>📝</i><b>Notes</b><span>${nn?nn+" note"+(nn===1?"":"s"):"No notes yet"}</span></button>
-      <button type="button" class="cff add" id="cfNewF"><i>＋</i><b>New folder</b></button></div>`+
+      <div class="cfs">Documents</div>
+      <div class="cfg2">${folders().map(f=>{const n=myFiles(f.id).length+(f.id==="pol"?I.pol.filter(r=>r.fileId).length:0);return tile(f.id,f,n,n?n+" file"+(n===1?"":"s"):"Empty")}).join("")}
+      ${tile("notes",{n:"Notes",ic:"note",c:"#C8961E"},nn,nn?nn+" note"+(nn===1?"":"s"):"No notes yet")}
+      <button type="button" class="cff2 add" id="cfNewF"><span class="fi">${ico("plus")}</span><span class="ft"><b>New folder</b></span></button></div>`+
       (all.length?`<div class="cfs">Latest added</div>`+tiles(all.slice(-6).reverse()):"");
   }
   function pick(){ck=null;fold="__pick";bind();G("zCF").classList.add("on");G("zCF").setAttribute("aria-hidden","false");head("Client Files","Pick a client");
     const g=typeof clientsMap==="function"?clientsMap():{},B=G("cfBody");
-    B.innerHTML=`<input id="cfQ" type="search" placeholder="Search client name or phone" style="width:100%;margin-bottom:10px"><div id="cfPL"></div>`;
+    B.innerHTML=`<input id="cfQ" type="search" placeholder="Search client name or phone" style="width:100%;margin-bottom:12px"><div id="cfPL"></div>`;
     const L=()=>{const q=(G("cfQ").value||"").trim().toLowerCase();const l=Object.entries(g).filter(([k,o])=>!q||(o.name+" "+(o.phone||"")).toLowerCase().includes(q)).sort((a,b)=>a[1].name.localeCompare(b[1].name));
-      G("cfPL").innerHTML=l.length?`<div class="cfc" style="padding:4px 12px">${l.map(([k,o])=>{const n=files.filter(x=>x.ck===k).length,m=notes.filter(x=>x.ck===k).length;
-        return `<button type="button" class="cfpol" data-cfk="${E(k)}" style="width:100%;background:none;border:0;border-bottom:1px solid var(--bd);border-radius:0;box-shadow:none;min-height:0;text-align:start;color:var(--tx);align-items:center"><div><b>${E(o.name)}</b><div class="mu">${E(o.phone||"")}</div></div><span class="mu" style="white-space:nowrap">${n?"📎 "+n:""}${m?" 📝 "+m:""} ›</span></button>`}).join("")}</div>`:`<div class="cfe">No clients found.</div>`};
+      G("cfPL").innerHTML=l.length?`<div class="cfl">${l.map(([k,o])=>{const n=files.filter(x=>x.ck===k).length,m=notes.filter(x=>x.ck===k).length;
+        return `<button type="button" class="cfl-r" data-cfk="${E(k)}"><span class="cfl-a">${E((o.name||"?").trim().split(/\s+/).slice(0,2).map(x=>x.charAt(0).toUpperCase()).join(""))}</span><span class="cfl-m"><b>${E(o.name)}</b><small>${E(o.phone||"")}</small></span><span class="cfl-v"><small class="mu">${n?n+" file"+(n===1?"":"s"):""}${n&&m?" · ":""}${m?m+" note"+(m===1?"":"s"):""}</small></span><i>›</i></button>`}).join("")}</div>`:`<div class="cfe">No clients found.</div>`};
     G("cfQ").oninput=L;L()}
   function polBox(I){const P=(typeof sortPols==="function"?sortPols(I.pol.slice()):I.pol);
     const act=P.filter(r=>isAct(r)),prem=act.reduce((a,r)=>a+(Number(r.premium)||0),0),owe=act.reduce((a,r)=>a+(r.premium!=null?Math.max(0,Number(r.premium)-paidOf(r)):0),0);
     const tag=r=>{if(isCanc(r))return["r","Canceled"];const d=days(r.expiry);if(d!==null&&d<0)return["r","Expired"];const bl=r.premium!=null?Number(r.premium)-paidOf(r):0;if(bl>0)return["o","Owes "+bl.usd()];if(d!==null&&d<=30)return["o",d+"d left"];return["g","Active"]};
     return `<div class="cfc"><div class="cfh2">Policies <span>${act.length} active / ${P.length}</span></div>${P.length?P.map(r=>{const t=tag(r);return `<button type="button" class="cfpr" data-cfpo="${E(r.id)}">${isAct(r)?ICON_ON:ICON_OFF}<span class="pm"><b>${E(typeOf(r)||"Policy")}${r.policy?" · "+E(r.policy):""}</b><small>${E([r.company,"until "+fmtD(r.expiry)].filter(Boolean).join(" · "))}</small></span><em class="${t[0]}">${E(t[1])}</em></button>`}).join(""):`<div class="mu" style="padding:8px 0">No policies yet.</div>`}
-      ${act.length?`<div class="cfmo"><div><span>Active premium</span><b>${prem.usd()}</b></div><div><span>Still owes</span><b style="color:${owe>0?"var(--org)":"var(--grn)"}">${owe.usd()}</b></div></div>`:""}
-      <div class="cfa"><button type="button" data-cfact="addpol">+ New policy</button></div></div>`}
+      <button type="button" class="cfadd" data-cfact="addpol">${ico("plus",18)}New policy</button></div>`}
   let ret=null;
   function leave(){const k=ck;ret=k;G("zCF").classList.remove("on");G("zCF").setAttribute("aria-hidden","true");ck=null;fold=null;back=false;return k}
   function act(a,id){const I=info(),k=leave();
