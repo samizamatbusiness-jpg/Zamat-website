@@ -653,7 +653,7 @@ details.zadv{background:var(--card);border:1px solid var(--bd);border-radius:14p
 #zCat .zsold{display:block;font-size:12px;color:var(--gold,#b8892f);font-weight:600;margin-top:4px}#zCat .zsold i{font-style:normal;font-weight:800}#zCat small.zsold2{color:var(--gold,#b8892f)!important;margin-top:2px}#zCat .zv{display:block;margin-top:1px}#zCat .zn.zv i{font-size:13px}#zCat .zsold.zv{margin-top:1px}#zCat small.zsub{display:block;margin-top:1px;white-space:nowrap;font-size:10.5px}#zCat small.zsub+small.zsub{margin-top:0}
 </style>
 <div id="msg"></div>
-<div id="tabHome"><div id="zWm" aria-hidden="true"></div><style>
+<div id="tabHome"><div id="zBand" aria-hidden="true"></div><div id="zWm" aria-hidden="true"></div><style>
 #zAlt{display:none;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:20px}
 :root[data-lay="dash"] #zAlt,:root[data-lay="bank"] #zAlt,:root[data-lay="tiles"] #zAlt{display:block}
 :root[data-lay="dash"] body[data-tab="home"] header.brand,:root[data-lay="bank"] body[data-tab="home"] header.brand,:root[data-lay="tiles"] body[data-tab="home"] header.brand,
@@ -1931,6 +1931,15 @@ function parsePay(v){try{const a=JSON.parse(v||"[]");return Array.isArray(a)?a.f
 function fill(sel,vals,label){const cur=sel.value;sel.innerHTML=`<option value="">${label}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("");sel.value=cur}
 
 function termsOf(r){if(!r.start)return[];const T=r.term||1,o=[];for(let j=1;j<=T;j++){const h=(r.hist||[]).find(x=>x.term===j);const s0=j===T?r.start:(h&&h.start)||shiftY(r.start,j-T);o.push({y:s0.slice(0,4),p:j===T?r.premium:(h?h.premium:null)})}return o}
+window.zFI={
+ motor:'<svg viewBox="0 -2 64 64"><path d="M14 30l5-12a5 5 0 0 1 4.6-3h16.8a5 5 0 0 1 4.6 3l5 12a5 5 0 0 1 4 4.9V46a2 2 0 0 1-2 2h-3v4a3 3 0 0 1-3 3h-3a3 3 0 0 1-3-3v-4H24v4a3 3 0 0 1-3 3h-3a3 3 0 0 1-3-3v-4h-3a2 2 0 0 1-2-2V34.9a5 5 0 0 1 4-4.9zm6.2-1h23.6l-3.7-9.2a1.5 1.5 0 0 0-1.4-.8H25.3a1.5 1.5 0 0 0-1.4.8z"/><circle cx="20" cy="38.5" r="3.5" fill="#fff"/><circle cx="44" cy="38.5" r="3.5" fill="#fff"/><path d="M27 37h10v3H27z" fill="#fff"/><path d="M25 6.5l5 5 9.5-9" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 1)"/></svg>',
+ travel:'<svg viewBox="0 0 64 64"><path d="M24 12a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v4h8a5 5 0 0 1 5 5v13.5A13 13 0 0 0 38 47.6V48H16a5 5 0 0 1-5-5V21a5 5 0 0 1 5-5h8zm4 4h8v-3.5a.5.5 0 0 0-.5-.5h-7a.5.5 0 0 0-.5.5z"/><path d="M8 40a24 24 0 0 0 24 18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M58.5 37.5 52 44l2.5 11-2.5 2.5-5.5-8.5-5 5 .5 4-2 2-2.5-5-5-2.5 2-2 4 .5 5-5-8.5-5.5 2.5-2.5 11 2.5 6.5-6.5a3 3 0 0 1 4 4z"/></svg>',
+ expat:'<svg viewBox="0 0 64 64"><path d="M16 10a4 4 0 0 1 4-4h26a4 4 0 0 1 4 4v46a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4z"/><path d="M20 6l22-3v4" fill="currentColor"/><circle cx="33" cy="29" r="10" fill="none" stroke="#fff" stroke-width="3"/><path d="M23 29h20M33 19c-3.5 3-3.5 17 0 20M33 19c3.5 3 3.5 17 0 20" fill="none" stroke="#fff" stroke-width="2.6"/><rect x="25" y="46" width="16" height="3.4" rx="1.7" fill="#fff"/></svg>',
+ health:'<svg viewBox="0 0 64 64"><path d="M32 6a26 26 0 1 1 0 52 26 26 0 0 1 0-52zm0 6a20 20 0 1 0 0 40 20 20 0 0 0 0-40z"/><path d="M27 18h10v9h9v10h-9v9H27v-9h-9V27h9z"/></svg>',
+ pcm:'<svg viewBox="0 0 64 64"><path d="M32 6 6 26h7v28a3 3 0 0 0 3 3h32a3 3 0 0 0 3-3V26h7z"/><path d="M32 25c-6 0-10 2-10 2v8c0 7 4.5 11.5 10 14 5.5-2.5 10-7 10-14v-8s-4-2-10-2z" fill="#fff"/><path d="M27.5 37l3.2 3.2 6-6.4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ life:'<svg viewBox="0 0 64 64"><path d="M32 4 9 12v17c0 15 9.8 26.5 23 31 13.2-4.5 23-16 23-31V12z"/><path d="M32 44s-12-7-12-15a6.5 6.5 0 0 1 12-3.4A6.5 6.5 0 0 1 44 29c0 8-12 15-12 15z" fill="#fff"/></svg>',
+ pa:'<svg viewBox="0 0 64 64"><circle cx="32" cy="12" r="7"/><path d="M20 24a5 5 0 0 1 5-5h14a5 5 0 0 1 5 5v14h-6v20h-12V38h-6z"/><circle cx="46" cy="44" r="12" fill="#fff"/><circle cx="46" cy="44" r="10"/><path d="M46 38v12M40 44h12" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg>',
+ plsw:'<svg viewBox="0 0 64 64"><path d="M10 38a22 22 0 0 1 44 0v4H10z"/><path d="M27 14h10v14H27z" fill="#fff" opacity=".35"/><rect x="6" y="42" width="52" height="7" rx="3.5"/><rect x="18" y="52" width="28" height="6" rx="3"/></svg>'};
 const CATS=[
  {k:"health",n:"Health",c:"#5E8C4A",re:/medical|health|hospital/i,i:'<path d="M12 20s-8-4.6-8-10.4A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 8 2.2C20 15.4 12 20 12 20z"/><path d="M7 12h2.5l1.3-2.5 1.9 4.4 1.3-1.9H17"/>'},
  {k:"motor",n:"Motor",c:"#7D80A8",re:/motor|\bbi\b|\btp\b|all\s*risk|third party|vehicle/i,i:'<path d="M3 15v-3l2.5-.7 2.5-3.8h8.5l3 3.8 1.5.7v3h-2"/><path d="M8.5 15h7"/><circle cx="6.5" cy="15.5" r="2"/><circle cx="17.5" cy="15.5" r="2"/>'},
@@ -1999,7 +2008,7 @@ function renderCats(){renderCli();renderZp();
     yc=yev2.filter(e=>catOf(e.r)===c.k),sold=yc.filter(e=>e.kind==="new"||e.kind==="ren").length,sP=l=>l.reduce((a,e)=>a+e.prem,0),
     sub=c.k==="motor"?SUBS.map(([k,n])=>{const l=act.filter(r=>subOf(r)===k);return `<small class="zsub">${n} ${l.length} · ${$k(aP(l))}</small>`}).join(""):"",
     sub2=c.k==="motor"?SUBS.map(([k,n])=>{const l=yc.filter(e=>subOf(e.r)===k);return `<small class="zsold2 zsub">${n} ${l.filter(e=>e.kind==="new"||e.kind==="ren").length} · ${$k(sP(l))}</small>`}).join(""):"";
-    return `<button class="g" data-cat="${c.k}" style="border-color:${c.c}"><svg viewBox="0 0 24 24" aria-hidden="true">${c.i}</svg><b>${esc(c.n)}</b><span class="zn"><i>${act.length}</i> active</span><span class="zn zv"><i>${$k(aP(act))}</i></span>${sub}<span class="zsold"><i>${sold}</i> sold in ${homeYr()}</span><span class="zsold zv"><i>${$k(sP(yc))}</i></span>${sub2}</button>`}).join("");
+    return `<button class="g" data-cat="${c.k}" style="border-color:${c.c}"><svg class="zci" viewBox="0 0 24 24" aria-hidden="true">${c.i}</svg>${window.zFI&&zFI[c.k]?`<span class="zfi" aria-hidden="true">${zFI[c.k]}</span>`:""}<b><span class="zbr">Zamat </span>${esc(c.n)}</b><span class="zn"><i>${act.length}</i> active</span><span class="zn zv"><i>${$k(aP(act))}</i></span>${sub}<i class="zbrk"></i><span class="zsold"><i>${sold}</i> sold in ${homeYr()}</span><span class="zsold zv"><i>${$k(sP(yc))}</i></span>${sub2}</button>`}).join("");
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;
   $("cliQ").value="";$("cliCat").value=b.dataset.cat;showTab("cli");renderCli()});
@@ -2985,7 +2994,8 @@ render();renderBrand();
 </div>
 <h3>Home boxes (Health, Motor…)</h3>
 <div class="panel" style="display:block">
-  <label style="margin-top:0">Font</label>${seg("zsTFont",[["","Same as app"]].concat(Object.entries(zPrefs.FONTS).map(([k,f])=>[k,f.n])))}
+  <label style="margin-top:0">Box style</label>${seg("zsBStyle",[["cards","Cards (new)"],["classic","Classic"]])}
+  <label>Font</label>${seg("zsTFont",[["","Same as app"]].concat(Object.entries(zPrefs.FONTS).map(([k,f])=>[k,f.n])))}
   <label>Text size</label>${seg("zsTSize",[["xs","X-Small"],["s","Small"],["m","Normal"],["l","Large"],["xl","X-Large"]])}
   <label>Box size</label>${seg("zsTBox",[["s","Small"],["m","Medium"],["l","Large"]])}
   <div class="zcg" style="margin-top:16px"><b>Yellow numbers (sold in the year)</b></div>
@@ -3463,6 +3473,36 @@ render();renderBrand();
 #zCat.zcat small,#zCat.zcat .zsub{font-size:10px!important;line-height:1.3!important}
 #zCat.zcat .zsold{font-size:10.5px!important;margin-top:3px!important}
 #zCat.zcat .zsold.zv{margin-top:0!important}
+/* ---- Home boxes: "Cards" style ---- */
+#zBand{display:none}
+html.zFid #tabHome{position:relative}
+html.zFid #zBand{display:block;position:absolute;z-index:0;left:-16px;right:-16px;top:-30px;height:0;background:#00308A;border-radius:0 0 46px 46px;pointer-events:none}
+html.zFid #tabHome>*:not(#zBand):not(#zWm):not(style){position:relative;z-index:1}
+html.zFid body.zc[data-tab="home"]{background:#EEF1F6!important}
+html.zFid[data-theme="dark"] body.zc[data-tab="home"]{background:var(--bg)!important}
+html.zFid body.zc[data-tab="home"]::before,html.zFid body.zc[data-tab="home"]::after{display:none!important}
+html.zFid body.zc[data-tab="home"] header.brand{background:#00308A!important}
+html.zFid body.zc[data-tab="home"] #zHero{background:linear-gradient(135deg,#0A3FA3,#022a78)!important;box-shadow:0 14px 30px -16px rgba(0,20,70,.7)!important}
+html.zFid #zWm{display:none!important}
+html.zFid #zCFbtn{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.22)!important}
+html.zFid #zCat.zcat{grid-template-columns:1fr 1fr!important;gap:14px!important;margin-top:18px!important;padding:0 2px!important}
+html.zFid #zCat.zcat button.g{flex-direction:row!important;flex-wrap:wrap!important;align-content:center!important;justify-content:center!important;align-items:baseline!important;min-height:150px!important;border-radius:22px!important;border:0!important;background:#fff!important;color:#0A2A6B!important;box-shadow:0 2px 6px rgba(10,30,80,.05),0 12px 26px -16px rgba(10,30,80,.3)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;text-align:center}
+html.zFid[data-theme="dark"] #zCat.zcat button.g{background:var(--card)!important;color:var(--tx)!important}
+html.zFid #zCat.zcat .zci,html.zFid #zCat.zcat .zsub{display:none!important}
+html.zFid #zCat.zcat .zfi{flex-basis:100%;display:flex;justify-content:center;color:#00A3E0;margin-bottom:6px}
+html.zFid #zCat.zcat .zfi svg{stroke:none!important;fill:currentColor!important;color:#00A3E0!important}
+html.zFid #zCat.zcat b{flex-basis:100%;color:#0A2A6B!important;font-weight:400!important;letter-spacing:-.2px;line-height:1.15;margin-bottom:6px}
+html.zFid[data-theme="dark"] #zCat.zcat b{color:var(--tx)!important}
+html.zFid #zCat.zcat .zbr{font-weight:800;font-size:inherit!important;color:inherit!important}
+html.zFid #zCat.zcat .zn{color:#5B6B86!important;font-weight:600!important}
+html.zFid #zCat.zcat .zn i{color:#0A2A6B!important;font-weight:800}
+html.zFid[data-theme="dark"] #zCat.zcat .zn i{color:var(--tx)!important}
+html.zFid #zCat.zcat .zv::before{content:"·";margin:0 5px;color:#9AA6BB;font-weight:600}
+html.zFid #zCat.zcat .zsold{margin-top:3px!important}
+html.zFid #zCat.zcat .zsold.zv::before{content:"·";margin:0 5px;opacity:.6}
+html.zFid #zCat.zcat .zbrk{display:block;flex-basis:100%;height:0}
+#zCat.zcat .zbrk{display:none}
+html:not(.zFid) #zCat.zcat .zfi,html:not(.zFid) #zCat.zcat .zbr{display:none}
 #zCF{position:fixed;inset:0;z-index:70;background:var(--bg);display:none;flex-direction:column}
 #zCF.on{display:flex}
 #zCF .cfh{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px;background:var(--ac);color:#fff}
@@ -3734,7 +3774,9 @@ render();renderBrand();
   G("cliNew").onclick=()=>{showTab("db");openClient(null);setTimeout(()=>$("cForm").scrollIntoView({behavior:"smooth",block:"start"}),50)};
   /* category boxes: font / text size / box size (Settings → Home screen) */
   const TS={xs:.86,s:.93,m:1,l:1.12,xl:1.25},TB={s:[10,24,1],m:[14,30,3],l:[18,36,5]};
+  const TC={s:[16,44,4],m:[22,54,6],l:[28,64,8]};
   function applyT(){let P={};try{P=zPrefs.load()||{}}catch(e){}const f=TS[P.tSize]||1,bx=TB[P.tBox]||TB.s,F=P.tFont&&zPrefs.FONTS[P.tFont];
+    const fid=(P.boxStyle||"cards")==="cards";document.documentElement.classList.toggle("zFid",fid);const cb=TC[P.tBox]||TC.m;setTimeout(band,60);
     if(F&&F.g&&!G("zTFl")){const l=document.createElement("link");l.id="zTFl";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+F.g+"&display=swap";document.head.appendChild(l)}
     else if(F&&F.g&&G("zTFl")&&!G("zTFl").href.includes(F.g.split(":")[0]))G("zTFl").href="https://fonts.googleapis.com/css2?family="+F.g+"&display=swap";
     const px=v=>(v*f).toFixed(1)+"px";let st=G("zTileSt");if(!st){st=document.createElement("style");st.id="zTileSt";document.body.appendChild(st)}
@@ -3743,19 +3785,26 @@ render();renderBrand();
 #zCat.zcat svg{width:${bx[1]}px!important;height:${bx[1]}px!important}
 #zCat.zcat b{font-size:${px(13.5)}!important}#zCat.zcat .zn{font-size:${px(11)}!important}#zCat.zcat .zv i{font-size:${px(12.5)}}
 #zCat.zcat small,#zCat.zcat .zsub{font-size:${px(10)}!important}#zCat.zcat .zsold{font-size:${px(10.5)}!important}
-#zsTFont,#zsYFont{grid-template-columns:repeat(3,1fr)!important}`+yCss(P)}
+#zsTFont,#zsYFont{grid-template-columns:repeat(3,1fr)!important}
+html.zFid #zCat.zcat button.g{padding:${cb[0]}px 8px ${cb[0]-2}px!important;gap:${cb[2]}px!important}
+html.zFid #zCat.zcat .zfi svg{width:${cb[1]}px!important;height:${cb[1]}px!important}
+html.zFid #zCat.zcat b{font-size:${px(17)}!important}html.zFid #zCat.zcat .zn{font-size:${px(12)}!important}html.zFid #zCat.zcat .zv i{font-size:${px(12.5)}!important}`+yCss(P)}
+  function band(){const b=G("zBand"),h=G("tabHome"),c=G("zCat");if(!b||!h||!c)return;if(!document.documentElement.classList.contains("zFid")||!c.offsetParent){b.style.height="0";return}
+    const t=c.getBoundingClientRect().top-h.getBoundingClientRect().top;b.style.height=Math.max(0,t+Math.min(110,(c.firstElementChild?c.firstElementChild.offsetHeight:180)*.42))+"px"}
+  addEventListener("resize",band);{const c=G("zCat");if(c)new MutationObserver(()=>setTimeout(band,30)).observe(c,{childList:true})}
   function yCss(P){const f=TS[P.ySize]||1,F=P.yFont&&zPrefs.FONTS[P.yFont],c=P.yColor,w=P.yW;
     if(F&&F.g&&!document.querySelector('link[data-yf="'+P.yFont+'"]')){const l=document.createElement("link");l.rel="stylesheet";l.dataset.yf=P.yFont;l.href="https://fonts.googleapis.com/css2?family="+F.g+"&display=swap";document.head.appendChild(l)}
     const sel="#zCat.zcat .zsold,#zCat.zcat .zsold *,#zCat.zcat .zsold2,#zCat.zcat .zsold2 *";const px=v=>(v*f*(TS[P.tSize]||1)).toFixed(1)+"px";
     return `\n${sel}{${F?"font-family:"+F.css+",sans-serif!important;":""}${c?"color:"+c+"!important;":""}${w?"font-weight:"+w+"!important;":""}}
-#zCat.zcat .zsold{font-size:${px(10.5)}!important}#zCat.zcat .zsold.zv i{font-size:${px(12.5)}}#zCat.zcat small.zsold2{font-size:${px(10)}!important}`}
-  const TK={zsTFont:["tFont",""],zsTSize:["tSize","m"],zsTBox:["tBox","s"],zsYFont:["yFont",""],zsYSize:["ySize","m"],zsYW:["yW","600"]};
+#zCat.zcat .zsold{font-size:${px(10.5)}!important}#zCat.zcat .zsold.zv i{font-size:${px(12.5)}}#zCat.zcat small.zsold2{font-size:${px(10)}!important}
+html.zFid #zCat.zcat .zsold{font-size:${px(12)}!important}html.zFid #zCat.zcat .zsold.zv i{font-size:${px(12.5)}!important}`}
+  const TK={zsBStyle:["boxStyle","cards"],zsTFont:["tFont",""],zsTSize:["tSize","m"],zsTBox:["tBox","s"],zsYFont:["yFont",""],zsYSize:["ySize","m"],zsYW:["yW","600"]};
   function syncT(){let P={};try{P=zPrefs.load()||{}}catch(e){}Object.entries(TK).forEach(([id,[k,d]])=>{const el=G(id);if(!el)return;const v=P[k]==null?d:P[k];
     el.querySelectorAll("button[data-v]").forEach(b=>{b.classList.toggle("on",b.dataset.v===v)})});
     const yc=G("zsYC");if(yc&&!yc.dataset.b){yc.dataset.b=1;yc.oninput=()=>{const Q=zPrefs.load();Q.yColor=yc.value;zPrefs.save(Q,true);applyT()};
       G("zsYCr").onclick=()=>{const Q=zPrefs.load();delete Q.yColor;zPrefs.save(Q,true);yc.value="#E0A82E";applyT()}}
     if(yc&&P.yColor)yc.value=P.yColor}
-  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#zsTFont button[data-v],#zsTSize button[data-v],#zsTBox button[data-v],#zsYFont button[data-v],#zsYSize button[data-v],#zsYW button[data-v]");if(!b)return;
+  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#zsBStyle button[data-v],#zsTFont button[data-v],#zsTSize button[data-v],#zsTBox button[data-v],#zsYFont button[data-v],#zsYSize button[data-v],#zsYW button[data-v]");if(!b)return;
     e.stopPropagation();const k=TK[b.parentNode.id][0],P=zPrefs.load();P[k]=b.dataset.v;zPrefs.save(P,true);applyT();syncT()},true);
   {const ts=G("tabSet");if(ts)new MutationObserver(()=>{if(G("zsTFont")&&!G("zsTFont").dataset.s){G("zsTFont").dataset.s=1;syncT()}}).observe(ts,{childList:true,subtree:true})}
   applyT();addEventListener("storage",applyT);
