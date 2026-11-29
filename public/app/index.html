@@ -2988,6 +2988,11 @@ render();renderBrand();
   <label style="margin-top:0">Font</label>${seg("zsTFont",[["","Same as app"]].concat(Object.entries(zPrefs.FONTS).map(([k,f])=>[k,f.n])))}
   <label>Text size</label>${seg("zsTSize",[["xs","X-Small"],["s","Small"],["m","Normal"],["l","Large"],["xl","X-Large"]])}
   <label>Box size</label>${seg("zsTBox",[["s","Small"],["m","Medium"],["l","Large"]])}
+  <div class="zcg" style="margin-top:16px"><b>Yellow numbers (sold in the year)</b></div>
+  <label style="margin-top:6px">Font</label>${seg("zsYFont",[["","Same as box"]].concat(Object.entries(zPrefs.FONTS).map(([k,f])=>[k,f.n])))}
+  <label>Size</label>${seg("zsYSize",[["xs","X-Small"],["s","Small"],["m","Normal"],["l","Large"],["xl","X-Large"]])}
+  <label>Weight</label>${seg("zsYW",[["500","Light"],["600","Normal"],["800","Bold"]])}
+  <label>Color</label><div class="zcr"><span>Yellow numbers color</span><button class="g zcx" type="button" id="zsYCr" title="Back to default">↺</button><input type="color" id="zsYC" value="#E0A82E"></div>
 </div>
 <details class="zadv"><summary>Look &amp; design <small>colors, themes, layout, menu, home</small></summary>
 <h3>Designs</h3>
@@ -3738,11 +3743,19 @@ render();renderBrand();
 #zCat.zcat svg{width:${bx[1]}px!important;height:${bx[1]}px!important}
 #zCat.zcat b{font-size:${px(13.5)}!important}#zCat.zcat .zn{font-size:${px(11)}!important}#zCat.zcat .zv i{font-size:${px(12.5)}}
 #zCat.zcat small,#zCat.zcat .zsub{font-size:${px(10)}!important}#zCat.zcat .zsold{font-size:${px(10.5)}!important}
-#zsTFont{grid-template-columns:repeat(3,1fr)!important}`}
-  const TK={zsTFont:["tFont",""],zsTSize:["tSize","m"],zsTBox:["tBox","s"]};
+#zsTFont,#zsYFont{grid-template-columns:repeat(3,1fr)!important}`+yCss(P)}
+  function yCss(P){const f=TS[P.ySize]||1,F=P.yFont&&zPrefs.FONTS[P.yFont],c=P.yColor,w=P.yW;
+    if(F&&F.g&&!document.querySelector('link[data-yf="'+P.yFont+'"]')){const l=document.createElement("link");l.rel="stylesheet";l.dataset.yf=P.yFont;l.href="https://fonts.googleapis.com/css2?family="+F.g+"&display=swap";document.head.appendChild(l)}
+    const sel="#zCat.zcat .zsold,#zCat.zcat .zsold *,#zCat.zcat .zsold2,#zCat.zcat .zsold2 *";const px=v=>(v*f*(TS[P.tSize]||1)).toFixed(1)+"px";
+    return `\n${sel}{${F?"font-family:"+F.css+",sans-serif!important;":""}${c?"color:"+c+"!important;":""}${w?"font-weight:"+w+"!important;":""}}
+#zCat.zcat .zsold{font-size:${px(10.5)}!important}#zCat.zcat .zsold.zv i{font-size:${px(12.5)}}#zCat.zcat small.zsold2{font-size:${px(10)}!important}`}
+  const TK={zsTFont:["tFont",""],zsTSize:["tSize","m"],zsTBox:["tBox","s"],zsYFont:["yFont",""],zsYSize:["ySize","m"],zsYW:["yW","600"]};
   function syncT(){let P={};try{P=zPrefs.load()||{}}catch(e){}Object.entries(TK).forEach(([id,[k,d]])=>{const el=G(id);if(!el)return;const v=P[k]==null?d:P[k];
-    el.querySelectorAll("button[data-v]").forEach(b=>{b.classList.toggle("on",b.dataset.v===v)})})}
-  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#zsTFont button[data-v],#zsTSize button[data-v],#zsTBox button[data-v]");if(!b)return;
+    el.querySelectorAll("button[data-v]").forEach(b=>{b.classList.toggle("on",b.dataset.v===v)})});
+    const yc=G("zsYC");if(yc&&!yc.dataset.b){yc.dataset.b=1;yc.oninput=()=>{const Q=zPrefs.load();Q.yColor=yc.value;zPrefs.save(Q,true);applyT()};
+      G("zsYCr").onclick=()=>{const Q=zPrefs.load();delete Q.yColor;zPrefs.save(Q,true);yc.value="#E0A82E";applyT()}}
+    if(yc&&P.yColor)yc.value=P.yColor}
+  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#zsTFont button[data-v],#zsTSize button[data-v],#zsTBox button[data-v],#zsYFont button[data-v],#zsYSize button[data-v],#zsYW button[data-v]");if(!b)return;
     e.stopPropagation();const k=TK[b.parentNode.id][0],P=zPrefs.load();P[k]=b.dataset.v;zPrefs.save(P,true);applyT();syncT()},true);
   {const ts=G("tabSet");if(ts)new MutationObserver(()=>{if(G("zsTFont")&&!G("zsTFont").dataset.s){G("zsTFont").dataset.s=1;syncT()}}).observe(ts,{childList:true,subtree:true})}
   applyT();addEventListener("storage",applyT);
