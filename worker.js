@@ -256,6 +256,7 @@ export class ZamatStore extends DurableObject {
       if (p === "file") {
         const id = url.searchParams.get("id") || "";
         if (!id || id.length > 200) return json({ error: "id" }, 400);
+        if (req.method === "DELETE") { this.sql.exec("DELETE FROM files WHERE id=?", id); return json({ ok: true }); }
         if (req.method === "PUT") {
           const text = await req.text();
           if (!text.startsWith("data:") || text.length > 30000000) return json({ error: "file" }, 400);
