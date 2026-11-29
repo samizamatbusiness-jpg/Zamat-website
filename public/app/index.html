@@ -2994,7 +2994,7 @@ render();renderBrand();
 </div>
 <h3>Home boxes (Health, Motor…)</h3>
 <div class="panel" style="display:block">
-  <label style="margin-top:0">Box style</label>${seg("zsBStyle",[["cards","Cards (new)"],["classic","Classic"]])}
+  <label style="margin-top:0">Box style</label>${seg("zsBStyle",[["classic","Classic"],["cards","Cards"]])}
   <label>Font</label>${seg("zsTFont",[["","Same as app"]].concat(Object.entries(zPrefs.FONTS).map(([k,f])=>[k,f.n])))}
   <label>Text size</label>${seg("zsTSize",[["xs","X-Small"],["s","Small"],["m","Normal"],["l","Large"],["xl","X-Large"]])}
   <label>Box size</label>${seg("zsTBox",[["s","Small"],["m","Medium"],["l","Large"]])}
@@ -3776,7 +3776,7 @@ html:not(.zFid) #zCat.zcat .zfi,html:not(.zFid) #zCat.zcat .zbr{display:none}
   const TS={xs:.86,s:.93,m:1,l:1.12,xl:1.25},TB={s:[10,24,1],m:[14,30,3],l:[18,36,5]};
   const TC={s:[16,44,4],m:[22,54,6],l:[28,64,8]};
   function applyT(){let P={};try{P=zPrefs.load()||{}}catch(e){}const f=TS[P.tSize]||1,bx=TB[P.tBox]||TB.s,F=P.tFont&&zPrefs.FONTS[P.tFont];
-    const fid=(P.boxStyle||"cards")==="cards";document.documentElement.classList.toggle("zFid",fid);const cb=TC[P.tBox]||TC.m;setTimeout(band,60);
+    if(!P.bsv){P.bsv=1;delete P.boxStyle;try{zPrefs.save(P,true)}catch(e){}}const fid=P.boxStyle==="cards";document.documentElement.classList.toggle("zFid",fid);const cb=TC[P.tBox]||TC.m;setTimeout(band,60);
     if(F&&F.g&&!G("zTFl")){const l=document.createElement("link");l.id="zTFl";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+F.g+"&display=swap";document.head.appendChild(l)}
     else if(F&&F.g&&G("zTFl")&&!G("zTFl").href.includes(F.g.split(":")[0]))G("zTFl").href="https://fonts.googleapis.com/css2?family="+F.g+"&display=swap";
     const px=v=>(v*f).toFixed(1)+"px";let st=G("zTileSt");if(!st){st=document.createElement("style");st.id="zTileSt";document.body.appendChild(st)}
@@ -3798,7 +3798,7 @@ html.zFid #zCat.zcat b{font-size:${px(17)}!important}html.zFid #zCat.zcat .zn{fo
     return `\n${sel}{${F?"font-family:"+F.css+",sans-serif!important;":""}${c?"color:"+c+"!important;":""}${w?"font-weight:"+w+"!important;":""}}
 #zCat.zcat .zsold{font-size:${px(10.5)}!important}#zCat.zcat .zsold.zv i{font-size:${px(12.5)}}#zCat.zcat small.zsold2{font-size:${px(10)}!important}
 html.zFid #zCat.zcat .zsold{font-size:${px(12)}!important}html.zFid #zCat.zcat .zsold.zv i{font-size:${px(12.5)}!important}`}
-  const TK={zsBStyle:["boxStyle","cards"],zsTFont:["tFont",""],zsTSize:["tSize","m"],zsTBox:["tBox","s"],zsYFont:["yFont",""],zsYSize:["ySize","m"],zsYW:["yW","600"]};
+  const TK={zsBStyle:["boxStyle","classic"],zsTFont:["tFont",""],zsTSize:["tSize","m"],zsTBox:["tBox","s"],zsYFont:["yFont",""],zsYSize:["ySize","m"],zsYW:["yW","600"]};
   function syncT(){let P={};try{P=zPrefs.load()||{}}catch(e){}Object.entries(TK).forEach(([id,[k,d]])=>{const el=G(id);if(!el)return;const v=P[k]==null?d:P[k];
     el.querySelectorAll("button[data-v]").forEach(b=>{b.classList.toggle("on",b.dataset.v===v)})});
     const yc=G("zsYC");if(yc&&!yc.dataset.b){yc.dataset.b=1;yc.oninput=()=>{const Q=zPrefs.load();Q.yColor=yc.value;zPrefs.save(Q,true);applyT()};
