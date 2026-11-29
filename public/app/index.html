@@ -2983,6 +2983,12 @@ render();renderBrand();
   <div class="zbtns"><button id="zsPinSet"></button><button class="d" id="zsPinOff">Remove PIN</button></div>
   <div class="mu" id="pinMsg" style="margin-top:8px"></div>
 </div>
+<h3>Home boxes (Health, Motor…)</h3>
+<div class="panel" style="display:block">
+  <label style="margin-top:0">Font</label>${seg("zsTFont",[["","Same as app"]].concat(Object.entries(zPrefs.FONTS).map(([k,f])=>[k,f.n])))}
+  <label>Text size</label>${seg("zsTSize",[["xs","X-Small"],["s","Small"],["m","Normal"],["l","Large"],["xl","X-Large"]])}
+  <label>Box size</label>${seg("zsTBox",[["s","Small"],["m","Medium"],["l","Large"]])}
+</div>
 <details class="zadv"><summary>Look &amp; design <small>colors, themes, layout, menu, home</small></summary>
 <h3>Designs</h3>
 <div class="panel" style="display:block">
@@ -3715,12 +3721,31 @@ render();renderBrand();
   const _show=showTab;
   showTab=function(t){const day=t==="log";_show(t);const cur=document.body.dataset.tab;
     if(cur!=="pol"&&cur!=="db")ret=null;retBar();
-    if(cur==="cli")renderCli();
+    if(cur==="cli")renderCli();if(cur==="home"||cur==="set")applyT();if(cur==="set")setTimeout(syncT,30);
     if(cur==="tgt"){const h=document.querySelector("#tabTgt .sech h2"),v=(()=>{try{return localStorage.getItem("zamat_tgt_view")}catch(x){return""}})()==="day"||day;
       if(h)h.textContent=v?"Daily Plan":"5-Year Targets";const zt=G("zTitle");if(zt)zt.textContent=v?"Daily Plan":"5-Year Targets";
       const bk=document.querySelector("#tabTgt .sech button");if(bk){bk.dataset.go=v?"home":"pf";bk.textContent=v?"← Home":"← Portfolio"}}};
   G("pfTgt").onclick=()=>{window.zTgtView&&zTgtView("plan");showTab("tgt")};
   G("cliNew").onclick=()=>{showTab("db");openClient(null);setTimeout(()=>$("cForm").scrollIntoView({behavior:"smooth",block:"start"}),50)};
+  /* category boxes: font / text size / box size (Settings → Home screen) */
+  const TS={xs:.86,s:.93,m:1,l:1.12,xl:1.25},TB={s:[10,24,1],m:[14,30,3],l:[18,36,5]};
+  function applyT(){let P={};try{P=zPrefs.load()||{}}catch(e){}const f=TS[P.tSize]||1,bx=TB[P.tBox]||TB.s,F=P.tFont&&zPrefs.FONTS[P.tFont];
+    if(F&&F.g&&!G("zTFl")){const l=document.createElement("link");l.id="zTFl";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+F.g+"&display=swap";document.head.appendChild(l)}
+    else if(F&&F.g&&G("zTFl")&&!G("zTFl").href.includes(F.g.split(":")[0]))G("zTFl").href="https://fonts.googleapis.com/css2?family="+F.g+"&display=swap";
+    const px=v=>(v*f).toFixed(1)+"px";let st=G("zTileSt");if(!st){st=document.createElement("style");st.id="zTileSt";document.body.appendChild(st)}
+    st.textContent=`#zCat.zcat button.g{padding:${bx[0]}px 4px ${bx[0]-1}px!important;gap:${bx[2]}px!important${F?";font-family:"+F.css+",sans-serif!important":""}}
+#zCat.zcat button.g *{${F?"font-family:"+F.css+",sans-serif!important":""}}
+#zCat.zcat svg{width:${bx[1]}px!important;height:${bx[1]}px!important}
+#zCat.zcat b{font-size:${px(13.5)}!important}#zCat.zcat .zn{font-size:${px(11)}!important}#zCat.zcat .zv i{font-size:${px(12.5)}}
+#zCat.zcat small,#zCat.zcat .zsub{font-size:${px(10)}!important}#zCat.zcat .zsold{font-size:${px(10.5)}!important}
+#zsTFont{grid-template-columns:repeat(3,1fr)!important}`}
+  const TK={zsTFont:["tFont",""],zsTSize:["tSize","m"],zsTBox:["tBox","s"]};
+  function syncT(){let P={};try{P=zPrefs.load()||{}}catch(e){}Object.entries(TK).forEach(([id,[k,d]])=>{const el=G(id);if(!el)return;const v=P[k]==null?d:P[k];
+    el.querySelectorAll("button[data-v]").forEach(b=>{b.classList.toggle("on",b.dataset.v===v)})})}
+  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#zsTFont button[data-v],#zsTSize button[data-v],#zsTBox button[data-v]");if(!b)return;
+    e.stopPropagation();const k=TK[b.parentNode.id][0],P=zPrefs.load();P[k]=b.dataset.v;zPrefs.save(P,true);applyT();syncT()},true);
+  {const ts=G("tabSet");if(ts)new MutationObserver(()=>{if(G("zsTFont")&&!G("zsTFont").dataset.s){G("zsTFont").dataset.s=1;syncT()}}).observe(ts,{childList:true,subtree:true})}
+  applyT();addEventListener("storage",applyT);
   window.zCF={open,count:k=>files.filter(x=>x.ck===k).length,async rename(a,b){if(!a||!b||a===b||typeof db==="undefined"||!db)return;
     for(const x of files.filter(x=>x.ck===a))await db.collection("cfiles").doc(x.id).update({ck:b});
     for(const x of notes.filter(x=>x.ck===a))await db.collection("cnotes").doc(x.id).update({ck:b});
