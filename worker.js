@@ -45,6 +45,11 @@ const html = (body, status = 200, extra = {}) =>
 export default {
   async fetch(req, env) {
     const url = new URL(req.url), p = url.pathname;
+    // always use the secure address (https): the login only works there
+    if (url.protocol === "http:" && !/^(localhost|127\.)/.test(url.hostname)) {
+      url.protocol = "https:";
+      return Response.redirect(url.toString(), 301);
+    }
     const isApp = p === "/app" || p.startsWith("/app/");
     if (p === "/__v") return recordVisit(req, env);
     if (!isApp || OPEN.test(p)) return env.ASSETS.fetch(req);
