@@ -1025,6 +1025,115 @@ details.zadv{background:var(--card);border:1px solid var(--bd);border-radius:14p
 <div id="tabPay" style="display:none">
   <div class="sech"><button class="g" data-go="home" style="padding:6px 12px;font-size:13px">← Home</button><h2>Cash Book</h2></div>
   <div class="zseg"><button type="button" data-go="cash">Cash Book</button><button type="button" data-go="pay" class="on">Client payments &amp; commission</button></div>
+  <style>
+  /* Bills — receipt photos per month, Notes-style page */
+  #zbCard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:0;padding:12px 14px;margin:0 0 12px;border-radius:14px;background:var(--card);border:1px solid var(--bd);color:var(--tx);box-shadow:none}
+  #zbCard .th{display:flex;flex:none}#zbCard .th img,#zbCard .th i{width:40px;height:52px;object-fit:cover;border-radius:6px;border:2px solid var(--card);background:var(--soft,var(--bg));margin-left:-14px;box-shadow:0 2px 6px rgba(0,0,0,.15)}#zbCard .th :first-child{margin-left:0}
+  #zbCard .th i{display:grid;place-items:center;font-style:normal;color:var(--mu);font-size:20px}
+  #zbCard div.tx{flex:1;min-width:0}#zbCard b{display:block;font-size:15.5px}#zbCard small{display:block;font-size:12.5px;color:var(--mu)}#zbCard strong{font-size:17px;white-space:nowrap}#zbCard em{font-style:normal;color:var(--mu);font-size:20px}
+  #zBills{position:fixed;inset:0;z-index:90;background:#fff;color:#1c1c1e;overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif}
+  :root[data-theme="dark"] #zBills{background:#1c1c1e;color:#f2f2f7}
+  @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #zBills{background:#1c1c1e;color:#f2f2f7}}
+  #zBills.on{display:block}
+  #zBills .bt{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 16px 10px;background:inherit}
+  #zBills .ci{width:46px;height:46px;min-height:0;padding:0;border-radius:50%!important;display:grid;place-items:center;background:rgba(120,120,128,.12);border:0;color:inherit;box-shadow:none;font-size:22px;flex:none}
+  #zBills .ci svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  #zBills .sp{flex:1}
+  #zBills .wrap{max-width:720px;margin:0 auto;padding:0 18px calc(110px + env(safe-area-inset-bottom))}
+  #zBills h1{font-size:32px;font-weight:800;letter-spacing:-.5px;margin:6px 0 4px;color:inherit}
+  #zBills .tot{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:15px;color:#8e8e93;margin-bottom:16px}
+  #zBills .tot b{font-size:24px;color:inherit;font-weight:800;white-space:nowrap}
+  #zBills .bl{margin:0 0 22px}
+  #zBills .bl img{display:block;width:100%;border-radius:4px;background:rgba(120,120,128,.12);min-height:120px}
+  #zBills .bm{display:flex;align-items:center;gap:8px;margin-top:8px}
+  #zBills .bm label{position:relative;flex:none;width:130px}
+  #zBills .bm label span{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-weight:700;color:#8e8e93}
+  #zBills .bm input{width:100%;margin:0;height:44px;border-radius:10px;border:1px solid rgba(120,120,128,.3);background:rgba(120,120,128,.08);color:inherit;padding:0 10px;font-weight:700}
+  #zBills .bm label input{padding-left:26px}
+  #zBills .bm input.nm{flex:1;min-width:0;font-weight:500}
+  #zBills .bm button{flex:none;width:44px;height:44px;min-height:0;padding:0;border:0;border-radius:10px;background:rgba(255,59,48,.1);color:#ff3b30;box-shadow:none}
+  #zBills .bm button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  #zBills .rd{font-size:12.5px;color:#8e8e93;margin-top:5px;min-height:1em}
+  #zBills .em{text-align:center;color:#8e8e93;padding:50px 10px;font-size:15px}
+  #zBills .ad{position:fixed;right:18px;bottom:calc(22px + env(safe-area-inset-bottom));width:62px;height:62px;min-height:0;padding:0;border-radius:50%!important;border:0;background:#f5b400;color:#1c1c1e;box-shadow:0 8px 22px rgba(0,0,0,.25);display:grid;place-items:center}
+  #zBills .ad svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  #zBills .msg{font-size:13.5px;color:#8e8e93;margin:-6px 0 14px;min-height:1em}
+  #zbView{position:fixed;inset:0;z-index:95;background:#000;overflow:auto;display:none}#zbView.on{display:block}#zbView img{display:block;width:200%;max-width:none}
+  #zbView button{position:fixed;top:max(12px,env(safe-area-inset-top));right:14px;width:46px;height:46px;min-height:0;padding:0;border-radius:50%!important;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:22px;box-shadow:none}
+  #zbView p{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#ddd;font-size:13px;margin:0;pointer-events:none}
+  </style>
+  <button type="button" id="zbCard" data-zbo="1"><span class="th" id="zbTh"><i>+</i></span><div class="tx"><b id="zbT">Bills</b><small id="zbS">Receipt photos for this month</small></div><strong id="zbA"></strong><em>›</em></button>
+  <div id="zBills" role="dialog" aria-label="Bills">
+    <div class="bt"><button class="ci" type="button" id="zbBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="sp"></span><button class="ci" type="button" id="zbPrev" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ci" type="button" id="zbNext" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="wrap"><h1 id="zbH"></h1><div class="tot" id="zbTot"></div><div class="msg" id="zbMsg"></div><div id="zbList"></div></div>
+    <button class="ad" type="button" id="zbAdd" aria-label="Add bill photos"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    <input type="file" id="zbFile" accept="image/*" multiple style="display:none">
+  </div>
+  <div id="zbView"><img id="zbVImg" alt="Bill photo"><button type="button" id="zbVX" aria-label="Close">×</button><p>Scroll to move around the photo</p></div>
+  <script>
+  /* Zamat — Bills: photos of receipts per month, amount under each, total adds up by itself */
+  (function(){
+    const el=id=>document.getElementById(id),E=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const M=n=>"$"+(Number(n)||0).toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:2});
+    const pad=n=>String(n).padStart(2,"0"),nowM=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)};
+    const mName=m=>{const[y,mm]=m.split("-").map(Number);return new Date(y,mm-1,1).toLocaleDateString("en-GB",{month:"short"})+" Bills "+y};
+    const shift=(m,k)=>{const[y,mm]=m.split("-").map(Number);const d=new Date(y,mm-1+k,1);return d.getFullYear()+"-"+pad(d.getMonth()+1)};
+    let db=null,assets=null,items=[],month=nowM(),reading={};
+    const TR='<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
+    const mine=()=>items.filter(i=>i.month===month).sort((a,b)=>(a.created||0)-(b.created||0));
+    function card(){const L=items.filter(i=>i.month===nowM()).sort((a,b)=>(a.created||0)-(b.created||0)),t=L.reduce((a,i)=>a+(Number(i.amount)||0),0);
+      el("zbT").textContent=mName(nowM());el("zbS").textContent=L.length?L.length+(L.length===1?" photo":" photos")+" · tap to open":"Tap to add receipt photos";el("zbA").textContent=L.length?M(t):"";
+      el("zbTh").innerHTML=L.length?L.slice(-3).map(i=>`<img src="/_blob/${encodeURIComponent(i.fileId)}" alt="">`).join(""):"<i>+</i>"}
+    function render(){card();if(!el("zBills").classList.contains("on"))return;
+      const L=mine(),t=L.reduce((a,i)=>a+(Number(i.amount)||0),0),miss=L.filter(i=>!(Number(i.amount)>0)).length;
+      el("zbH").textContent=mName(month);
+      el("zbTot").innerHTML=L.length?`<span>Total</span><b>${M(t)}</b><span>· ${L.length} ${L.length===1?"bill":"bills"}${miss?` · ${miss} without amount`:""}</span>`:"";
+      const keep=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.zbf;if(keep)return;
+      el("zbList").innerHTML=L.length?L.map(i=>`<div class="bl"><img src="/_blob/${encodeURIComponent(i.fileId)}" alt="Bill" data-zbv="${E(i.fileId)}">
+        <div class="bm"><label><span>$</span><input type="number" inputmode="decimal" step="any" min="0" placeholder="Amount" value="${i.amount!=null&&i.amount!==""?E(i.amount):""}" data-zbf="amount" data-id="${E(i.id)}" aria-label="Amount"></label><input class="nm" placeholder="Name (optional)" value="${E(i.name||"")}" data-zbf="name" data-id="${E(i.id)}" aria-label="Name"><button type="button" data-zbd="${E(i.id)}" aria-label="Delete">${TR}</button></div>
+        <div class="rd">${reading[i.id]?"Reading the amount…":E(i.note||"")}</div></div>`).join(""):`<div class="em">No bills for ${E(mName(month).replace(" Bills",""))} yet.<br>Tap + to add photos.</div>`}
+    function open(){el("zBills").classList.add("on");document.documentElement.style.overflow="hidden";render()}
+    function close(){el("zBills").classList.remove("on");document.documentElement.style.overflow="";card()}
+    /* read the receipt: amount on the USD line, name after "Received from", date */
+    function loadOCR(){return window.Tesseract?Promise.resolve(window.Tesseract):new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";sc.onload=()=>res(window.Tesseract);sc.onerror=()=>rej(new Error("load"));document.head.appendChild(sc)})}
+    function parse(t){const lines=t.split(/\n/).map(l=>l.trim()).filter(Boolean),num=l=>(l.replace(/[Oo](?=\d)|(?<=\d)[Oo]/g,"0").replace(/(\d),(\d{3})/g,"$1$2").match(/\d+\.\d{2}\b|\b\d+\b/g)||[]).map(Number).filter(v=>v>0&&v<1e6);
+      let amount=null;for(const l of lines){if(/^\s*USD\b|USD\s+\d/i.test(l)&&!/POL|LDF|MFB|RSP|From/i.test(l)){const n=num(l);if(n.length){amount=n[n.length-1];break}}}
+      if(amount==null){const m=t.match(/sum of\s*(?:only)?\s*([A-Za-z \-]+?)\s*USD/i);if(m){const W={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};let tot=0,cur=0,ok=false;m[1].toLowerCase().split(/[\s\-]+/).forEach(w=>{if(W[w]!=null){cur+=W[w];ok=true}else if(w==="hundred"){cur*=100}else if(w==="thousand"){tot+=cur*1000;cur=0}});if(ok)amount=tot+cur}}
+      let name="";const nm=t.match(/Received\s*from\s*[:.>\-]?\s*([^\n\[]+)/i);if(nm)name=nm[1].replace(/^(Mr|Mrs|Miss|Ms|Dr|Messrs)\.?\s+/i,"").replace(/[^A-Za-z .'\-]/g,"").replace(/\s{2,}/g," ").trim();
+      let date="";const dm=t.match(/Date\s*[:.]?\s*(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})/i);if(dm)date=dm[3]+"-"+pad(dm[2])+"-"+pad(dm[1]);
+      return{amount,name:name.replace(/\b\w/g,c=>c.toUpperCase()).replace(/\B\w/g,c=>c.toLowerCase()),date}}
+    async function read(id,file){reading[id]=1;render();let P={};try{const Ts=await loadOCR();const w=await Ts.createWorker("eng");const r=await w.recognize(file);await w.terminate();P=parse(r.data.text||"")}catch(e){P={}}
+      delete reading[id];const it=items.find(i=>i.id===id);if(!it){render();return}const up={};
+      if(!(Number(it.amount)>0)&&P.amount)up.amount=P.amount;if(!it.name&&P.name)up.name=P.name;if(P.date)up.date=P.date;
+      up.note=up.amount?"Amount read from the photo — please check it.":"Couldn't read the amount — type it in.";
+      try{await db.collection("bills").doc(id).update(up)}catch(e){render()}}
+    async function add(files){if(!db||!assets){el("zbMsg").textContent="Saving photos isn't available here.";return}
+      const F=[...files].filter(f=>/^image\//.test(f.type||"")||/\.(jpe?g|png|heic|heif|webp)$/i.test(f.name||""));let n=0;
+      for(const f of F){n++;el("zbMsg").textContent=`Saving photo ${n} of ${F.length}…`;
+        try{const up=await assets.upload(f,1700);const ref=db.collection("bills").doc();await ref.set({month,fileId:up.id,amount:null,name:"",date:"",created:Date.now()});read(ref.id,f)}catch(e){el("zbMsg").textContent="Could not save a photo.";return}}
+      el("zbMsg").textContent="";setTimeout(()=>{const l=el("zbList").lastElementChild;l&&l.scrollIntoView({behavior:"smooth",block:"start"})},150)}
+    document.addEventListener("click",async e=>{const T=e.target;if(!T.closest)return;
+      if(T.closest("[data-zbo]")){month=nowM();open();return}
+      if(T.closest("#zbBack")){close();return}
+      if(T.closest("#zbPrev")){month=shift(month,-1);render();return}if(T.closest("#zbNext")){month=shift(month,1);render();return}
+      if(T.closest("#zbAdd")){el("zbFile").value="";el("zbFile").click();return}
+      const v=T.closest("[data-zbv]");if(v){el("zbVImg").src=v.currentSrc||v.src;el("zbView").classList.add("on");return}
+      if(T.closest("#zbVX")){el("zbView").classList.remove("on");return}
+      const d=T.closest("[data-zbd]");if(d&&db){const it=items.find(i=>i.id===d.dataset.zbd);if(!it)return;const ok=typeof ask==="function"?await ask(`Delete this bill${it.amount?" ("+M(it.amount)+")":""}?`,"Delete"):true;if(!ok)return;
+        try{await db.collection("bills").doc(it.id).delete()}catch(x){}try{assets&&await assets.remove(it.fileId)}catch(x){}}});
+    document.addEventListener("change",async e=>{const f=e.target.dataset&&e.target.dataset.zbf;if(!f||!db)return;const id=e.target.dataset.id;let v=e.target.value;
+      if(f==="amount"){v=v===""?null:Math.round(Number(v)*100)/100;if(v!=null&&!(v>=0))return}else v=v.trim();
+      e.target.blur();try{await db.collection("bills").doc(id).update({[f]:v,...(f==="amount"?{note:""}:{})})}catch(x){}});
+    document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset&&e.target.dataset.zbf)e.target.blur();if(e.key==="Escape"){if(el("zbView").classList.contains("on"))el("zbView").classList.remove("on");else if(el("zBills").classList.contains("on"))close()}});
+    el("zbFile").addEventListener("change",e=>{if(e.target.files&&e.target.files.length)add(e.target.files)});
+    document.addEventListener("focusout",e=>{if(e.target.dataset&&e.target.dataset.zbf)setTimeout(render,60)});
+    (async()=>{await new Promise(r=>{let n=0;const w=()=>(window.zstore||n++>200)?r():setTimeout(w,50);w()});
+      try{db=window.zstore?await window.zstore.use("db"):null}catch(e){db=null}if(!db)return;
+      try{assets=await window.zstore.use("assets")}catch(e){}
+      db.collection("bills").onSnapshot(s=>{items=s.docs.map(d=>({id:d.id,...d.data()})).filter(i=>i&&i.fileId&&i.month);render()})})();
+    window.zBillsOpen=open;
+  })();
+  </script>
   <div id="zPay">
     <div class="zmo"><div class="zmh"><button class="g" id="zmPrev" type="button" aria-label="Previous month">‹</button><b id="zmT"></b><button class="g" id="zmNext" type="button" aria-label="Next month">›</button></div>
       <div class="zmv"><div><span>Collected</span><b id="zmC">$0</b><small id="zmN"></small></div><div><span>Still to collect</span><b id="zmO">$0</b><small>all active policies</small></div></div></div>
