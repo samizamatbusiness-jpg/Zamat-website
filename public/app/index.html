@@ -1035,6 +1035,7 @@ details.zadv{background:var(--card);border:1px solid var(--bd);border-radius:14p
   :root[data-theme="dark"] #zBills{background:#1c1c1e;color:#f2f2f7}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #zBills{background:#1c1c1e;color:#f2f2f7}}
   #zBills.on{display:block}
+  :root[data-theme="dark"] #zBills .tot b{color:#fff}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #zBills .tot b{color:#fff}}
   #zBills .bt{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 16px 10px;background:inherit}
   #zBills .ci{width:46px;height:46px;min-height:0;padding:0;border-radius:50%!important;display:grid;place-items:center;background:rgba(120,120,128,.12);border:0;color:inherit;box-shadow:none;font-size:22px;flex:none}
   #zBills .ci svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -1042,7 +1043,7 @@ details.zadv{background:var(--card);border:1px solid var(--bd);border-radius:14p
   #zBills .wrap{max-width:720px;margin:0 auto;padding:0 18px calc(110px + env(safe-area-inset-bottom))}
   #zBills h1{font-size:32px;font-weight:800;letter-spacing:-.5px;margin:6px 0 4px;color:inherit}
   #zBills .tot{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:15px;color:#8e8e93;margin-bottom:16px}
-  #zBills .tot b{font-size:24px;color:inherit;font-weight:800;white-space:nowrap}
+  #zBills .tot b{font-size:24px;color:#1c1c1e;font-weight:800;white-space:nowrap}
   #zBills .bl{margin:0 0 22px}
   #zBills .bl img{display:block;width:100%;border-radius:4px;background:rgba(120,120,128,.12);min-height:120px}
   #zBills .bm{display:flex;align-items:center;gap:8px;margin-top:8px}
@@ -1058,6 +1059,14 @@ details.zadv{background:var(--card);border:1px solid var(--bd);border-radius:14p
   #zBills .ad{position:fixed;right:18px;bottom:calc(22px + env(safe-area-inset-bottom));width:62px;height:62px;min-height:0;padding:0;border-radius:50%!important;border:0;background:#f5b400;color:#1c1c1e;box-shadow:0 8px 22px rgba(0,0,0,.25);display:grid;place-items:center}
   #zBills .ad svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
   #zBills .msg{font-size:13.5px;color:#8e8e93;margin:-6px 0 14px;min-height:1em}
+  #zBills .yl{display:flex;flex-direction:column;gap:10px}
+  #zBills .ym{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;text-align:left;padding:10px 14px;border-radius:14px;border:1px solid rgba(120,120,128,.18);background:rgba(120,120,128,.06);color:inherit;box-shadow:none}
+  #zBills .ym.now{border-color:#f5b400;background:rgba(245,180,0,.1)}
+  #zBills .ym .th{display:flex;flex:none;width:64px}#zBills .ym .th img,#zBills .ym .th i{width:36px;height:46px;object-fit:cover;border-radius:5px;border:2px solid #fff;margin-left:-14px;background:rgba(120,120,128,.15);box-shadow:0 2px 5px rgba(0,0,0,.15)}#zBills .ym .th :first-child{margin-left:0}
+  #zBills .ym .th i{display:block}
+  #zBills .ym div{flex:1;min-width:0}#zBills .ym b{display:block;font-size:17px;font-weight:700}#zBills .ym small{display:block;font-size:13px;color:#8e8e93}
+  #zBills .ym strong{font-size:17px;font-weight:800;white-space:nowrap}#zBills .ym em{font-style:normal;color:#8e8e93;font-size:20px}
+  #zBills.yv .ad{display:none}
   #zbView{position:fixed;inset:0;z-index:95;background:#000;overflow:auto;display:none}#zbView.on{display:block}#zbView img{display:block;width:200%;max-width:none}
   #zbView button{position:fixed;top:max(12px,env(safe-area-inset-top));right:14px;width:46px;height:46px;min-height:0;padding:0;border-radius:50%!important;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:22px;box-shadow:none}
   #zbView p{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#ddd;font-size:13px;margin:0;pointer-events:none}
@@ -1078,13 +1087,21 @@ details.zadv{background:var(--card);border:1px solid var(--bd);border-radius:14p
     const pad=n=>String(n).padStart(2,"0"),nowM=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)};
     const mName=m=>{const[y,mm]=m.split("-").map(Number);return new Date(y,mm-1,1).toLocaleDateString("en-GB",{month:"short"})+" Bills "+y};
     const shift=(m,k)=>{const[y,mm]=m.split("-").map(Number);const d=new Date(y,mm-1+k,1);return d.getFullYear()+"-"+pad(d.getMonth()+1)};
-    let db=null,assets=null,items=[],month=nowM(),reading={};
+    let db=null,assets=null,items=[],month=nowM(),reading={},view="year",year=+nowM().slice(0,4);
     const TR='<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
     const mine=()=>items.filter(i=>i.month===month).sort((a,b)=>(a.created||0)-(b.created||0));
     function card(){const L=items.filter(i=>i.month===nowM()).sort((a,b)=>(a.created||0)-(b.created||0)),t=L.reduce((a,i)=>a+(Number(i.amount)||0),0);
-      const Q=(c,f)=>document.querySelectorAll("."+c).forEach(f);Q("zbT",x=>x.textContent=mName(nowM()));Q("zbS",x=>x.textContent=L.length?L.length+(L.length===1?" photo":" photos")+" · tap to open":"Tap to add receipt photos");Q("zbA",x=>x.textContent=L.length?M(t):"");
+      const Q=(c,f)=>document.querySelectorAll("."+c).forEach(f);const cy=nowM().slice(0,4),YL=items.filter(i=>i.month.slice(0,4)===cy),yt=YL.reduce((a,i)=>a+(Number(i.amount)||0),0),mn=mName(nowM()).split(" ")[0];
+      Q("zbT",x=>x.textContent="Bills "+cy);Q("zbS",x=>x.textContent=(L.length?mn+": "+M(t)+" · "+L.length+(L.length===1?" bill":" bills"):mn+": no bills yet"));Q("zbA",x=>x.textContent=YL.length?M(yt):"");
       const th=L.length?L.slice(-3).map(i=>`<img src="/_blob/${encodeURIComponent(i.fileId)}" alt="">`).join(""):"<i>+</i>";Q("zbTh",x=>{if(x.dataset.k!==th){x.dataset.k=th;x.innerHTML=th}})}
+    function yearView(){el("zBills").classList.add("yv");el("zbMsg").textContent="";
+      const Y=items.filter(i=>i.month.slice(0,4)===String(year)),yt=Y.reduce((a,i)=>a+(Number(i.amount)||0),0);
+      el("zbH").textContent="Bills "+year;
+      el("zbTot").innerHTML=Y.length?`<span>Year total</span><b>${M(yt)}</b><span>· ${Y.length} ${Y.length===1?"bill":"bills"}</span>`:"<span>Tap a month to add its bills.</span>";
+      el("zbList").innerHTML='<div class="yl">'+Array.from({length:12},(_,k)=>{const m=year+"-"+pad(k+1),L=Y.filter(i=>i.month===m).sort((a,b)=>(a.created||0)-(b.created||0)),t=L.reduce((a,i)=>a+(Number(i.amount)||0),0);
+        return `<button type="button" class="ym${m===nowM()?" now":""}" data-zbm="${m}"><span class="th">${L.length?L.slice(-3).map(i=>`<img src="/_blob/${encodeURIComponent(i.fileId)}" alt="">`).join(""):"<i></i>"}</span><div><b>${E(mName(m).replace(" Bills "," "))}</b><small>${L.length?L.length+(L.length===1?" bill":" bills"):"No bills yet"}</small></div><strong>${L.length?M(t):""}</strong><em>›</em></button>`}).join("")+'</div>'}
     function render(){card();if(!el("zBills").classList.contains("on"))return;
+      if(view==="year"){yearView();return}el("zBills").classList.remove("yv");
       const L=mine(),t=L.reduce((a,i)=>a+(Number(i.amount)||0),0),miss=L.filter(i=>!(Number(i.amount)>0)).length;
       el("zbH").textContent=mName(month);
       el("zbTot").innerHTML=L.length?`<span>Total</span><b>${M(t)}</b><span>· ${L.length} ${L.length===1?"bill":"bills"}${miss?` · ${miss} without amount`:""}</span>`:"";
@@ -1113,9 +1130,10 @@ details.zadv{background:var(--card);border:1px solid var(--bd);border-radius:14p
         try{const up=await assets.upload(f,1700);const ref=db.collection("bills").doc();await ref.set({month,fileId:up.id,amount:null,name:"",date:"",created:Date.now()});read(ref.id,f)}catch(e){el("zbMsg").textContent="Could not save a photo.";return}}
       el("zbMsg").textContent="";setTimeout(()=>{const l=el("zbList").lastElementChild;l&&l.scrollIntoView({behavior:"smooth",block:"start"})},150)}
     document.addEventListener("click",async e=>{const T=e.target;if(!T.closest)return;
-      if(T.closest("[data-zbo]")){month=nowM();open();return}
-      if(T.closest("#zbBack")){close();return}
-      if(T.closest("#zbPrev")){month=shift(month,-1);render();return}if(T.closest("#zbNext")){month=shift(month,1);render();return}
+      if(T.closest("[data-zbo]")){month=nowM();year=+month.slice(0,4);view="year";open();return}
+      const zm=T.closest("[data-zbm]");if(zm){month=zm.dataset.zbm;view="month";render();el("zBills").scrollTop=0;return}
+      if(T.closest("#zbBack")){if(view==="month"){view="year";year=+month.slice(0,4);render();el("zBills").scrollTop=0}else close();return}
+      if(T.closest("#zbPrev")){if(view==="year")year--;else month=shift(month,-1);render();return}if(T.closest("#zbNext")){if(view==="year")year++;else month=shift(month,1);render();return}
       if(T.closest("#zbAdd")){el("zbFile").value="";el("zbFile").click();return}
       const v=T.closest("[data-zbv]");if(v){el("zbVImg").src=v.currentSrc||v.src;el("zbView").classList.add("on");return}
       if(T.closest("#zbVX")){el("zbView").classList.remove("on");return}
@@ -1124,7 +1142,7 @@ details.zadv{background:var(--card);border:1px solid var(--bd);border-radius:14p
     document.addEventListener("change",async e=>{const f=e.target.dataset&&e.target.dataset.zbf;if(!f||!db)return;const id=e.target.dataset.id;let v=e.target.value;
       if(f==="amount"){v=v===""?null:Math.round(Number(v)*100)/100;if(v!=null&&!(v>=0))return}else v=v.trim();
       e.target.blur();try{await db.collection("bills").doc(id).update({[f]:v,...(f==="amount"?{note:""}:{})})}catch(x){}});
-    document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset&&e.target.dataset.zbf)e.target.blur();if(e.key==="Escape"){if(el("zbView").classList.contains("on"))el("zbView").classList.remove("on");else if(el("zBills").classList.contains("on"))close()}});
+    document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset&&e.target.dataset.zbf)e.target.blur();if(e.key==="Escape"){if(el("zbView").classList.contains("on"))el("zbView").classList.remove("on");else if(el("zBills").classList.contains("on")){if(view==="month"){view="year";render()}else close()}}});
     el("zbFile").addEventListener("change",e=>{if(e.target.files&&e.target.files.length)add(e.target.files)});
     document.addEventListener("focusout",e=>{if(e.target.dataset&&e.target.dataset.zbf)setTimeout(render,60)});
     (async()=>{await new Promise(r=>{let n=0;const w=()=>(window.zstore||n++>200)?r():setTimeout(w,50);w()});
