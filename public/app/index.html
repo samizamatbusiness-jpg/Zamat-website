@@ -447,7 +447,8 @@ body.zc #tabPay.more #zpMore{margin-bottom:14px}
     grid:{name:"Classic Grid",d:"Big icon squares, outlined",theme:"emerald",font:"manrope",corners:"round",layout:"grid",mode:"light",style:"outline"},
     minimal:{name:"Clean List",d:"Simple list, no clutter",theme:"slate",font:"inter",corners:"soft",layout:"list",mode:"light",style:"flat"},
     luxury:{name:"Rose Wallet",d:"Rose & gold wallet style",theme:"rose",font:"poppins",corners:"round",layout:"bank",mode:"light",style:"elevated"},
-    earth:{name:"Earth Grid",d:"Warm sand & brown squares",theme:"sand",font:"manrope",corners:"soft",layout:"grid",mode:"light",style:"outline"}
+    earth:{name:"Earth Grid",d:"Warm sand & brown squares",theme:"sand",font:"manrope",corners:"soft",layout:"grid",mode:"light",style:"outline"},
+    agency:{name:"Agency Dashboard",d:"Overview, portfolio by status, trends, payments",theme:"navy",font:"manrope",corners:"soft",layout:"agency",mode:"light",style:"elevated"}
   };
 
   const FONTS={manrope:{n:"Manrope",css:'"Manrope"'},inter:{n:"Inter",css:'"Inter"',g:"Inter:wght@400;500;600;700;800"},poppins:{n:"Poppins",css:'"Poppins"',g:"Poppins:wght@400;500;600;700;800"},cairo:{n:"Cairo",css:'"Cairo"',g:"Cairo:wght@400;500;600;700;800"},system:{n:"System",css:'-apple-system,BlinkMacSystemFont,"Segoe UI"'}};
@@ -717,6 +718,73 @@ details.zadv{background:var(--card);border:1px solid var(--bd);border-radius:14p
 #zAlt .za-word{font-size:30px;font-weight:900;letter-spacing:3px;color:var(--tx);line-height:1}
 #zAlt .za-word small{display:block;font-size:12px;letter-spacing:4px;color:var(--mu);font-weight:700;margin-top:4px}
 #zAlt .za-empty{color:var(--mu);font-size:13.5px;text-align:center;padding:10px 0}
+/* Agency layout — dashboard look: action bar, overview, portfolio by status, trends, sections menu */
+:root[data-lay="agency"] #zAlt{display:block}
+:root[data-lay="agency"] body[data-tab="home"] header.brand,:root[data-lay="agency"] #tabHome>.today,:root[data-lay="agency"] #tabHome>#zHero,:root[data-lay="agency"] #tabHome>.home,:root[data-lay="agency"] #zCatH,:root[data-lay="agency"] #zCat{display:none!important}
+#zAlt.ag{--agp:#1D3A8A;--agg:#C99A2E;--agr:#C0392B;--agn:#2F8F5B;--ago:#D0632B;--agm:#8A94A3}
+:root[data-theme="dark"] #zAlt.ag{--agp:#8FB0FF;--agg:#E3B955;--agr:#F07B6E;--agn:#5FC48C;--ago:#F09A63}
+#zAlt .ag-bar{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 12px;margin:0 -2px 6px;border-bottom:1px solid var(--bd)}
+#zAlt .ag-bar::-webkit-scrollbar{display:none}
+#zAlt .ag-bar button{flex:none;display:flex;align-items:center;gap:7px;min-height:42px;padding:0 14px;border-radius:11px;border:1.5px solid var(--bd);background:var(--card);color:var(--agp);font-size:14px;font-weight:700;box-shadow:none;white-space:nowrap}
+#zAlt .ag-bar button.pr{background:var(--agp);border-color:var(--agp);color:#fff}
+:root[data-theme="dark"] #zAlt .ag-bar button.pr{color:#0e1116}
+#zAlt .ag-bar svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#zAlt .ag-hi{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px 14px;border-bottom:1px solid var(--bd);margin-bottom:6px}
+#zAlt .ag-hi h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.4px;color:var(--tx)}
+#zAlt .ag-hi small{display:block;color:var(--mu);font-size:13.5px;font-weight:500;margin-top:2px}
+#zAlt .ag-av{width:42px;height:42px;min-height:0;padding:0;border-radius:50%!important;background:var(--agp);color:#fff;border:0;font-weight:800;font-size:16px;flex:none}
+:root[data-theme="dark"] #zAlt .ag-av{color:#0e1116}
+#zAlt .ag-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:20px 2px 10px;padding-left:10px;border-left:3px solid var(--agp)}
+#zAlt .ag-h b{font-size:17px;font-weight:800;color:var(--tx)}
+#zAlt .ag-h small{display:block;font-size:12.5px;color:var(--mu);font-weight:500;margin-top:2px}
+#zAlt .ag-h button{min-height:34px;padding:0 13px;border-radius:17px;border:1.5px solid var(--bd);background:var(--card);color:var(--agp);font-weight:700;font-size:13px;box-shadow:none;flex:none}
+#zAlt .ag-k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#zAlt .ag-kp{display:block;width:100%;text-align:left;min-height:0;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:15px 16px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 6px 16px -10px rgba(15,23,42,.18);color:var(--tx)}
+#zAlt .ag-kp span{display:block;font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--mu)}
+#zAlt .ag-kp b{display:block;font-size:clamp(24px,7vw,32px);font-weight:800;line-height:1.15;margin-top:6px;letter-spacing:-.5px;white-space:nowrap}
+#zAlt .ag-kp small{display:block;font-size:12px;color:var(--mu);font-weight:500;margin-top:2px}
+#zAlt .ag-kp.y{border-left:4px solid var(--agg)}#zAlt .ag-kp.y b{color:var(--agg)}
+#zAlt .ag-kp.r{border-left:4px solid var(--agr)}#zAlt .ag-kp.r b{color:var(--agr)}
+#zAlt .ag-box{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 6px 16px -10px rgba(15,23,42,.18)}
+#zAlt .ag-tot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}#zAlt .ag-tot>div+div{border-left:1px solid var(--bd);padding-left:10px}
+#zAlt .ag-tot div b{display:block;font-size:clamp(17px,4.9vw,26px);font-weight:800;letter-spacing:-.4px;color:var(--tx);white-space:nowrap}
+#zAlt .ag-tot div span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--mu)}
+#zAlt .ag-tot i{width:1px;align-self:stretch;background:var(--bd)}
+#zAlt .ag-st{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#zAlt .ag-s{display:block;width:100%;text-align:left;min-height:0;background:var(--soft,var(--bg));border:1px solid var(--bd);border-top:3px solid var(--c);border-radius:12px;padding:12px 13px;box-shadow:none;color:var(--tx)}
+#zAlt .ag-s span{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--mu)}
+#zAlt .ag-s span:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+#zAlt .ag-s b{display:block;font-size:28px;font-weight:800;line-height:1.1;margin:5px 0 3px}
+#zAlt .ag-s small{display:block;font-size:12px;color:var(--mu);font-weight:500;line-height:1.35}
+#zAlt .ag-s small em{font-style:normal;font-weight:800;color:var(--tx)}
+#zAlt .ag-ch{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:150px;padding-top:18px}
+#zAlt .ag-ch div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px}
+#zAlt .ag-ch em{font-style:normal;font-size:12px;font-weight:800;color:var(--tx)}
+#zAlt .ag-ch i{display:block;width:min(36px,80%);border-radius:7px 7px 3px 3px;background:var(--agn);min-height:3px}
+#zAlt .ag-ch div.now i{background:var(--agp)}
+#zAlt .ag-ch small{font-size:11.5px;color:var(--mu);font-weight:600}
+#zAlt .ag-leg{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--mu);margin-top:10px;padding-top:10px;border-top:1px solid var(--bd)}
+#zAlt .ag-leg b{color:var(--tx)}
+#zAlt .ag-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#zAlt .ag-ib{display:block;width:100%;text-align:left;min-height:0;border:0;border-radius:12px;padding:13px 14px;background:color-mix(in srgb,var(--agr) 9%,var(--card));color:var(--tx);box-shadow:none}
+#zAlt .ag-ib span{display:block;font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--mu)}
+#zAlt .ag-ib b{display:block;font-size:clamp(19px,5.4vw,24px);font-weight:800;margin-top:4px;color:var(--agr);white-space:nowrap}
+#zAlt .ag-ib.n{background:color-mix(in srgb,var(--agn) 10%,var(--card))}#zAlt .ag-ib.n b{color:var(--agn)}
+#zAlt .ag-ls{margin-top:12px}
+#zAlt .ag-li{display:flex;align-items:center;gap:10px;width:100%;min-height:0;background:none;border:0;border-bottom:1px solid var(--bd);border-radius:0;box-shadow:none;padding:11px 2px;text-align:left;color:var(--tx)}
+#zAlt .ag-li:last-child{border:0}
+#zAlt .ag-li div{flex:1;min-width:0}
+#zAlt .ag-li b{display:block;font-size:14.5px;font-weight:700;color:var(--agp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#zAlt .ag-li small{display:block;font-size:12.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#zAlt .ag-li strong{font-size:14px;white-space:nowrap}
+#zAlt .ag-li .tag{font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;white-space:nowrap}
+#zAlt .ag-nav{background:#0B1426;border-radius:16px;padding:8px 8px 10px;margin-top:22px}
+#zAlt .ag-nav h4{margin:12px 10px 4px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#6B7A93}
+#zAlt .ag-nav button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;background:none;border:0;border-radius:10px;box-shadow:none;color:#E6EBF4;font-size:15px;font-weight:600;text-align:left}
+#zAlt .ag-nav button.on{background:#1D3A8A;color:#fff}
+#zAlt .ag-nav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.9;flex:none}
+#zAlt .ag-nav button em{margin-left:auto;font-style:normal;font-size:12px;font-weight:800;background:#C0392B;color:#fff;border-radius:9px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 6px}
+@media(min-width:620px){#zAlt .ag-k{grid-template-columns:repeat(4,minmax(0,1fr))}#zAlt .ag-st{grid-template-columns:repeat(3,minmax(0,1fr))}#zAlt .ag-in{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 <div id="zAlt"></div>
 <script>
@@ -805,8 +873,77 @@ details.zadv{background:var(--card);border:1px solid var(--bd);border-radius:14p
       <button class="za-t c6" data-zaq="pol"><span>Quick add</span><b style="font-size:20px">+ Policy</b><small>new client policy</small></button>
       <button class="za-t c6" data-zaq="log"><span>Quick add</span><b style="font-size:20px">+ Note</b><small>Today's agenda page</small></button>
     </div>`}
+  function agency(){
+    const R=typeof rows!=="undefined"?rows:[],t=todayStr(),yr=homeYr(),m=t.slice(0,7);
+    const dd=s=>{try{return days(String(s||"").slice(0,10))}catch(e){return null}};
+    const canc=r=>{try{return isCanc(r)}catch(e){return r.status==="canceled"}},renw=r=>{try{return isRenewed(r)}catch(e){return false}},actv=r=>{try{return isAct(r)}catch(e){return false}};
+    const exp=r=>r.renewal||r.expiry||"";
+    let clients=0;try{clients=Object.keys(clientsMap()).length}catch(e){}
+    const now=R.filter(actv),nowP=now.reduce((a,r)=>a+(Number(r.premium)||0),0);
+    let ev=[];try{ev=termEvents()}catch(e){}
+    const yev=ev.filter(e=>String(e.date).slice(0,4)===yr&&(e.kind==="new"||e.kind==="ren")),sold=yev.reduce((a,e)=>a+(Number(e.prem)||0),0);
+    const open=R.filter(r=>!canc(r)&&!renw(r)).map(r=>({r,d:dd(exp(r))})).filter(x=>x.d!==null);
+    const soon=open.filter(x=>x.d>=0&&x.d<=30).sort((a,b)=>a.d-b.d),late=open.filter(x=>x.d<0&&x.d>=-60).sort((a,b)=>b.d-a.d);
+    /* each policy counted once: cancelled → renewed → active → ended (not renewed) */
+    const st={a:0,e:0,n:0,c:0,o:0};R.forEach(r=>{if(canc(r))st.c++;else if(renw(r))st.n++;else if(actv(r))st.a++;else if(String(exp(r)).slice(0,10)&&String(exp(r)).slice(0,10)<t)st.e++;else st.o++});
+    const tot=R.length||1,pc=n=>Math.round(n/tot*100)+"%";
+    let pf=0;try{pf=R.filter(r=>!canc(r)&&r.premium!=null&&Number(r.premium)-paidOf(r)>0.005)}catch(e){pf=[]}
+    const owe=pf.reduce((a,r)=>a+Number(r.premium)-paidOf(r),0);
+    let col=0,colT=0;try{const P=allPays();col=P.filter(p=>(p.date||"").slice(0,7)===m).reduce((a,p)=>a+(Number(p.amount)||0),0);colT=P.filter(p=>(p.date||"")===t).reduce((a,p)=>a+(Number(p.amount)||0),0)}catch(e){}
+    const mo=[];for(let i=5;i>=0;i--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");const es=ev.filter(e=>String(e.date).slice(0,7)===k&&(e.kind==="new"||e.kind==="ren"));mo.push({k,l:d.toLocaleDateString("en-GB",{month:"short"}),n:es.length,p:es.reduce((a,e)=>a+(Number(e.prem)||0),0)})}
+    const mx=Math.max(1,...mo.map(x=>x.n)),m6=mo.reduce((a,x)=>a+x.p,0);
+    const S=(c,l,n,sub,go)=>`<button class="ag-s" style="--c:var(${c})" data-go="${go}"><span>${l}</span><b>${n}</b><small><em>${pc(n)}</em> of portfolio · ${sub}</small></button>`;
+    const due=late.length+soon.length;
+    const nav=[["DAILY WORK",[["home","pf","Dashboard"],["cli","cli","Clients"],["pol","pol","Policies"],["ren","ren","Renewals",due],["pay","pay","Payments due",pf.length],["tgt","log","Daily plan"]]],["MONEY",[["cash","pay","Cash book"],["pf","pf","Portfolio"]]],["SETUP",[["db","db","Customer database"],["set","set","Settings"]]]];
+    const list=soon.slice(0,3).map(x=>`<button class="ag-li" data-go="ren"><div><b>${E(x.r.name)}</b><small>${E([x.r.type,x.r.company].filter(Boolean).join(" · ")||"Policy")} · ends ${nice(String(exp(x.r)).slice(0,10))}</small></div><span class="tag ${x.d<=7?"o":"g"}" style="background:${x.d<=7?"var(--orgbg)":"var(--grnbg)"};color:${x.d<=7?"var(--org)":"var(--grn)"}">${x.d===0?"Today":x.d+" days"}</span></button>`).join("");
+    const owl=pf.slice().sort((a,b)=>(Number(b.premium)-paidOf(b))-(Number(a.premium)-paidOf(a))).slice(0,4).map(r=>`<button class="ag-li" data-go="pay"><div><b>${E(r.name)}</b><small>${E([r.type,r.company].filter(Boolean).join(" · ")||"Policy")}</small></div><strong style="color:var(--agr)">${M(Number(r.premium)-paidOf(r))}</strong></button>`).join("");
+    return `
+    <div class="ag-bar">
+      <button class="pr" data-go="pay">${I.pay}Record payment</button>
+      <button data-go="db">${I.plus}Client</button>
+      <button data-zaq="pol">${I.plus}Policy</button>
+      <button data-go="cash">${I.pay}Cash book</button>
+    </div>
+    <div class="ag-hi"><div><h1>Welcome, Sami</h1><small>Zamat Insurance · ${today()}</small></div><button class="ag-av" data-go="set" aria-label="Settings">S</button></div>
+    <div class="ag-h"><div><b>Overview</b><small>Clients, policies and renewals.</small></div></div>
+    <div class="ag-k">
+      <button class="ag-kp" data-go="cli"><span>Clients</span><b>${clients.toLocaleString("en-US")}</b><small>in your book</small></button>
+      <button class="ag-kp" data-go="pol"><span>Policies</span><b>${now.length.toLocaleString("en-US")}</b><small>active now · ${R.length} total</small></button>
+      <button class="ag-kp y" data-go="ren"><span>Expiring in 30 days</span><b>${soon.length}</b><small>not renewed yet</small></button>
+      <button class="ag-kp r" data-go="ren"><span>Overdue — not renewed</span><b>${late.length}</b><small>ended in the last 60 days</small></button>
+    </div>
+    <div class="ag-h"><div><b>Policy portfolio</b><small>Every policy by status. Tap a status to open it.</small></div><button data-go="pf">View all</button></div>
+    <div class="ag-box">
+      <div class="ag-tot"><div><b>${yev.length}</b><span>Sold ${yr}</span></div><div><b>${M(sold)}</b><span>Premium ${yr} (net)</span></div><div><b>${M(nowP)}</b><span>Active value</span></div></div>
+      <div class="ag-st">
+        ${S("--agp","Active",st.a,"In force","pol")}
+        ${S("--ago","Expired",st.e,"Ended, not renewed","ren")}
+        ${S("--agn","Renewed",st.n,"Replaced by its renewal","pol")}
+        ${S("--agm","Cancelled",st.c,"Terminated","pol")}
+        ${st.o?S("--agg","Other",st.o,"Older, no end date","pol"):""}
+      </div>
+    </div>
+    <div class="ag-h"><div><b>Trends</b><small>Policies sold (new + renewed), last six months.</small></div></div>
+    <div class="ag-box">
+      <div class="ag-ch">${mo.map(x=>`<div class="${x.k===m?"now":""}"><em>${x.n}</em><i style="height:${Math.round(x.n/mx*100)}%"></i><small>${x.l}</small></div>`).join("")}</div>
+      <div class="ag-leg"><span>Premium, 6 months <b>${M(m6)}</b></span><span>This month <b>${M(mo[5].p)}</b></span></div>
+    </div>
+    <div class="ag-h"><div><b>Payments</b><small>Balances on your policies and money collected.</small></div><button data-go="pay">Open</button></div>
+    <div class="ag-box">
+      <div class="ag-in">
+        <button class="ag-ib" data-go="pay"><span>Total outstanding</span><b>${M(owe)}</b></button>
+        <button class="ag-ib" data-go="pay"><span>Policies with balance</span><b>${pf.length}</b></button>
+        <button class="ag-ib n" data-go="cash"><span>Collected today</span><b>${M(colT)}</b></button>
+        <button class="ag-ib n" data-go="cash"><span>Collected this month</span><b>${M(col)}</b></button>
+      </div>
+      ${owl?`<div class="ag-ls">${owl}</div>`:`<div class="za-empty" style="padding-top:14px">Every policy is fully paid.</div>`}
+    </div>
+    ${list?`<div class="ag-h"><div><b>Coming up for renewal</b><small>Next 30 days.</small></div><button data-go="ren">All</button></div><div class="ag-box" style="padding:4px 14px">${list}</div>`:""}
+    <nav class="ag-nav" aria-label="All sections">${nav.map(([h,it])=>`<h4>${h}</h4>`+it.map(([k,ic,l,b])=>`<button data-go="${k}" class="${k==="home"?"on":""}">${I[ic]||I.pol}${l}${b?`<em>${b}</em>`:""}</button>`).join("")).join("")}</nav>`}
   function render(){
     const lay=document.documentElement.dataset.lay,box=document.getElementById("zAlt");if(!box)return;
+    box.classList.toggle("ag",lay==="agency");
+    if(lay==="agency"){try{box.innerHTML=agency()}catch(e){box.innerHTML='<div class="za-empty">Could not draw the dashboard.</div>';console.error(e)}return}
     if(!["dash","bank","tiles"].includes(lay)){box.innerHTML="";return}
     const D=data();box.innerHTML=lay==="dash"?dash(D):lay==="bank"?bank(D):tiles(D);
   }
@@ -3014,6 +3151,7 @@ render();renderBrand();
     else if(d.layout==="dash")body=`<div class="pg" style="padding-top:6px"><i style="width:45%;height:6px;background:${dk?"#e8ecf2":t.p};border-radius:3px"></i></div><div class="pg g2">${B("",16,cd)}${B("",16,cd)}${B("",16,cd)}${B("",16,cd)}</div><div class="pg">${B("100%",7,cd)}</div><div class="pg">${B("100%",6,cd)}${B("100%",6,cd,"margin-top:3px")}</div>`;
     else if(d.layout==="bank")body=`<div class="pg" style="padding-top:6px">${B("100%",26,`linear-gradient(135deg,${t.p},${t.a})`,"border-radius:"+(r+3)+"px")}</div><div class="pg row">${[0,1,2,3,4].map(()=>`<i style="width:11px;height:11px;border-radius:50%;background:${t.p}"></i>`).join("")}</div><div class="pg">${B("100%",6,cd)}${B("100%",6,cd,"margin-top:3px")}</div>`;
     else if(d.layout==="tiles")body=`<div class="pg" style="padding-top:6px">${B("100%",20,t.p)}</div><div class="pg g2">${B("",16,t.a)}${B("",16,t.g)}${B("",16,t.p2)}${B("",16,cd)}</div>`;
+    else if(d.layout==="agency")body=`<div class="pg row" style="padding-top:6px">${B("30%",7,"#1D3A8A")}${B("18%",7,cd)}${B("18%",7,cd)}</div><div class="pg g2">${B("",14,cd)}${B("",14,cd)}${B("",14,cd,"border-left:3px solid #C99A2E")}${B("",14,cd,"border-left:3px solid #C0392B")}</div><div class="pg">${B("100%",14,cd)}</div><i style="height:12px;background:#0B1426;margin:3px 5px 0;border-radius:4px"></i>`;
     else if(d.layout==="grid")body=`<i style="height:20px;background:${t.p};border-radius:0 0 8px 8px"></i><div class="pg g2" style="margin-top:-8px">${B("",17,cd)}${B("",17,cd)}${B("",17,cd)}${B("",17,cd)}</div>`;
     else body=`<i style="height:18px;background:${t.p};border-radius:0 0 8px 8px"></i><div class="pg">${B("100%",8,cd)}${B("100%",8,cd,"margin-top:3px")}${B("100%",8,cd,"margin-top:3px")}${B("100%",8,cd,"margin-top:3px")}</div>`;
     return `<button class="g" data-p="${k}"><span class="pv" style="background:${bg};border-radius:${r+3}px">${body}</span><b>${E(d.name)}</b><small>${E(d.d)}</small></button>`}).join("")}</div>
@@ -3036,7 +3174,7 @@ render();renderBrand();
   <label>Font</label>${seg("zsFont",Object.entries(zPrefs.FONTS).map(([k,f])=>[k,f.n]))}
   <label>Text size</label>${seg("zsSize",[["xs","X-Small"],["s","Small"],["m","Normal"],["l","Large"],["xl","X-Large"]])}
   <label>Corners</label>${seg("zsCorn",[["round","Rounded"],["soft","Soft"],["square","Square"]])}
-  <label>Home layout</label>${seg("zsLay",[["connect","Connect"],["dash","Dashboard"],["bank","Wallet"],["tiles","Bold Tiles"],["grid","Grid"],["list","List"]])}
+  <label>Home layout</label>${seg("zsLay",[["connect","Connect"],["dash","Dashboard"],["bank","Wallet"],["tiles","Bold Tiles"],["grid","Grid"],["list","List"],["agency","Agency"]])}
   <label>Card style</label>${seg("zsStyle",[["classic","Classic"],["flat","Flat"],["elevated","Raised"],["outline","Outline"],["glass","Glass"]])}
 </div>
 <h3>Menu (☰)</h3>
