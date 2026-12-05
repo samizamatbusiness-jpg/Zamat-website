@@ -484,7 +484,7 @@ body.zc #tabPay.more #zpMore{margin-bottom:14px}
 header.brand{background:${head}!important}
 body[data-tab="home"] header.brand{background:${mix(p,"#000000",.2)}!important}
 body[data-tab="home"] #heroTitle,body[data-tab="home"] #byLine{color:${mix(g,"#ffffff",.25)}!important}
-#zLock{background:${head}!important}#zLock .lt{color:${mix(g,"#ffffff",.25)}!important}#zLock .dots i.f{background:${g};border-color:${g}}
+#zLock{background:${p};background-image:${head}!important}#zLock .lt{color:${mix(g,"#ffffff",.25)}!important}#zLock .dots i.f{background:${g};border-color:${g}}
 #nav #zHome{background:${p}!important}.t1{background:${p2}!important}.t2{background:${a}!important}.t3{background:${g}!important;color:${mix(g,"#000000",.8)}!important}.t4{background:${mix(p2,"#ffffff",.22)}!important}.t5{background:${mix(p,"#7a8599",.5)}!important}`}
   function fontCSS(P){const f=FONTS[P.font]||FONTS.manrope;if(P.font==="manrope")return"";
     if(f.g&&!document.getElementById("zFont")){const l=document.createElement("link");l.id="zFont";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+f.g+"&display=swap";document.head.appendChild(l)}
@@ -552,8 +552,9 @@ body[data-tab="home"] .tile .ti{width:48px!important;height:48px!important}body[
 </script>
 </head>
 <body data-tab="home">
+<div id="zTint" aria-hidden="true" style="position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 1px);background-color:#0E2239;z-index:10000;pointer-events:none"></div>
 <style>
-#zLock{position:fixed;inset:0;z-index:9999;background:radial-gradient(90% 60% at 100% 0%,rgba(27,153,139,.35),transparent 60%),linear-gradient(160deg,#0C2A52,#0A1A3F 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;padding-top:max(24px,env(safe-area-inset-top));font-family:"Manrope",system-ui,-apple-system,sans-serif;-webkit-user-select:none;user-select:none}
+#zLock{position:fixed;inset:0;z-index:9999;background-color:#0C2A52;background-image:radial-gradient(90% 60% at 100% 0%,rgba(27,153,139,.35),transparent 60%),linear-gradient(160deg,#0C2A52,#0A1A3F 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;padding-top:max(24px,env(safe-area-inset-top));font-family:"Manrope",system-ui,-apple-system,sans-serif;-webkit-user-select:none;user-select:none}
 #zLock[hidden]{display:none!important}
 #zLock .lt{font-size:20px;font-weight:800;color:#EBC27A;margin:14px 0 4px;letter-spacing:.01em}
 #zLock .ls{font-size:14px;color:rgba(255,255,255,.75);min-height:20px;text-align:center;margin-bottom:22px}
