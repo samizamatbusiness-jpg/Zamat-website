@@ -1089,7 +1089,7 @@ details.zadv{background:var(--card);border:1px solid var(--bd);border-radius:14p
     let db=null,assets=null,items=[],month=nowM(),reading={},view="year",year=+nowM().slice(0,4),iy=+nowM().slice(0,4),direct=false,cashRows=null;
     const TR='<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
     const mine=()=>items.filter(i=>i.month===month).sort((a,b)=>(a.created||0)-(b.created||0));
-    function card(){inline();const L=items.filter(i=>i.month===nowM()).sort((a,b)=>(a.created||0)-(b.created||0)),t=L.reduce((a,i)=>a+(Number(i.amount)||0),0);
+    function card(){inline();try{typeof renderZp==="function"&&renderZp()}catch(e){}const L=items.filter(i=>i.month===nowM()).sort((a,b)=>(a.created||0)-(b.created||0)),t=L.reduce((a,i)=>a+(Number(i.amount)||0),0);
       const Q=(c,f)=>document.querySelectorAll("."+c).forEach(f);const cy=nowM().slice(0,4),YL=items.filter(i=>i.month.slice(0,4)===cy),yt=YL.reduce((a,i)=>a+(Number(i.amount)||0),0),mn=mName(nowM()).split(" ")[0];
       Q("zbT",x=>x.textContent="Bills "+cy);Q("zbS",x=>x.textContent=(L.length?mn+": "+M(t)+" · "+L.length+(L.length===1?" bill":" bills"):mn+": no bills yet"));Q("zbA",x=>x.textContent=YL.length?M(yt):"");
       const th=L.length?L.slice(-3).map(i=>`<img src="/_blob/${encodeURIComponent(i.fileId)}" alt="">`).join(""):"<i>+</i>";Q("zbTh",x=>{if(x.dataset.k!==th){x.dataset.k=th;x.innerHTML=th}})}
@@ -1158,13 +1158,34 @@ details.zadv{background:var(--card);border:1px solid var(--bd);border-radius:14p
         for(const c of cashRows){if(!c.receiptId||c.billMoved||have.has(c.receiptId))continue;have.add(c.receiptId);const d=String(c.date||"").slice(0,10),mo=/^\d{4}-\d{2}/.test(d)?d.slice(0,7):nowM(),a=Number(c.received)||Number(c.paid)||null;
           try{await db.collection("bills").doc("cash-"+c.id).set({month:mo,fileId:c.receiptId,amount:a,name:c.kind==="personal"?(c.category||""):(c.name||""),date:d,created:c.created||Date.now(),from:"cash"});await db.collection("cash").doc(c.id).update({billMoved:true})}catch(e){}}};
       db.collection("bills").onSnapshot(s=>{items=s.docs.map(d=>({id:d.id,...d.data()})).filter(i=>i&&i.fileId&&i.month);billsReady=true;render();move()});
-      db.collection("cash").onSnapshot(s=>{cashRows=s.docs.map(d=>({id:d.id,...d.data()}));move()})})();
-    window.zBillsOpen=open;
+      db.collection("cash").onSnapshot(s=>{cashRows=s.docs.map(d=>({id:d.id,...d.data()}));move()});
+      db.collection("zset").onSnapshot(s=>{const d=s.docs.find(x=>x.id==="collect"),v=d&&d.data();window.zCollect=v&&v.base!=null?{base:Number(v.base),at:Number(v.at)||0}:null;try{typeof renderZp==="function"&&renderZp()}catch(e){}})})();
+    window.zBillsOpen=open;window.zBillsItems=()=>items.slice();
+    const setF=on=>{const f=el("zmForm");if(!f)return;f.hidden=!on;if(on){const C=window.zCollect;el("zmIn").value=C&&C.base!=null?C.base:"";setTimeout(()=>el("zmIn").focus(),50)}};
+    document.addEventListener("click",async e=>{const T=e.target;if(!T.closest)return;
+      if(T.closest("#zmEd")){setF(el("zmForm").hidden);return}if(T.closest("#zmCan")){setF(false);return}
+      if(T.closest("#zmSave")){const v=Number(el("zmIn").value);if(el("zmIn").value===""||!(v>=0)){el("zmIn").focus();return}
+        const C={base:Math.round(v*100)/100,at:Date.now()};window.zCollect=C;setF(false);try{typeof renderZp==="function"&&renderZp()}catch(x){}try{db&&await db.collection("zset").doc("collect").set(C)}catch(x){}return}
+      if(T.closest("#zmAuto")){window.zCollect=null;setF(false);try{typeof renderZp==="function"&&renderZp()}catch(x){}try{db&&await db.collection("zset").doc("collect").delete()}catch(x){}return}});
+    document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="zmIn"){e.preventDefault();el("zmSave").click()}});
   })();
   </script>
   <div id="zPay">
     <div class="zmo"><div class="zmh"><button class="g" id="zmPrev" type="button" aria-label="Previous month">‹</button><b id="zmT"></b><button class="g" id="zmNext" type="button" aria-label="Next month">›</button></div>
-      <div class="zmv"><div><span>Collected</span><b id="zmC">$0</b><small id="zmN"></small></div><div><span>Still to collect</span><b id="zmO">$0</b><small>all active policies</small></div></div></div>
+      <div class="zmv"><div><span>Collected</span><b id="zmC">$0</b><small id="zmN"></small></div><div><span>Still to collect</span><b id="zmO">$0</b><small id="zmOs">all active policies</small><button type="button" id="zmEd" class="zmed">Edit</button></div></div></div>
+    <style>
+    #zPay .zmed{display:inline-flex;align-items:center;margin-top:8px;min-height:32px;padding:0 12px;border-radius:9px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:13px;font-weight:700;box-shadow:none}
+    #zmForm{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:-4px 0 12px}
+    #zmForm b{display:block;font-size:15px;margin-bottom:2px}#zmForm p{margin:0 0 10px;font-size:13px;color:var(--mu);line-height:1.4}
+    #zmForm .r{display:flex;gap:8px}#zmForm label{position:relative;flex:1}#zmForm label span{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--mu)}
+    #zmForm input{width:100%;margin:0;height:46px;padding-left:26px;font-size:17px;font-weight:700}
+    #zmForm .r button{flex:none;min-height:46px;padding:0 18px}
+    #zmForm .x{display:flex;justify-content:space-between;gap:8px;margin-top:10px}#zmForm .x button{min-height:40px;font-size:13.5px}
+    #zpRecent .zrr[data-zbm]{cursor:pointer}#zpRecent .zrr .bt{display:inline-block;font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:5px;background:var(--goldbg,rgba(201,162,39,.15));color:var(--gold,#9a7a12);margin-left:6px;vertical-align:1px}
+    </style>
+    <div id="zmForm" hidden><b>Still to collect</b><p>Type what is really left to collect today. From now on, every bill you add and every client payment comes off this number by itself.</p>
+      <div class="r"><label><span>$</span><input id="zmIn" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></label><button type="button" id="zmSave">Save</button></div>
+      <div class="x"><button type="button" class="g" id="zmAuto">Use automatic figure</button><button type="button" class="g" id="zmCan">Cancel</button></div></div>
     <input id="zpQ" type="search" autocomplete="off" placeholder="Search name, policy no. or PIN" aria-label="Find a client">
     <div id="zpSel" hidden></div>
     <div id="zpList"></div>
@@ -2750,10 +2771,16 @@ function renderZp(){
   const rec=allPays().filter(p=>(p.date||"").slice(0,7)===zpMon).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||String(b.id||"").localeCompare(String(a.id||"")));
   const tot=rec.reduce((a,p)=>a+(Number(p.amount)||0),0),ppl=new Set(rec.map(p=>(p.client||p.payer||"").trim().toLowerCase())).size;
   const out=rows.filter(r=>isAct(r)&&r.premium!=null).reduce((a,r)=>a+Math.max(0,Number(r.premium)-paidOf(r)),0);
-  $("zmT").textContent=mn;$("zmC").textContent=tot.usd();$("zmN").textContent=`${rec.length} payment${rec.length===1?"":"s"} · ${ppl} client${ppl===1?"":"s"}`;$("zmO").textContent=out.usd();
+  const BI=typeof window.zBillsItems==="function"?window.zBillsItems():[],bm=BI.filter(b=>b.month===zpMon),btot=bm.reduce((a,b)=>a+(Number(b.amount)||0),0);
+  const ZC=window.zCollect,tsOf=p=>{const t=parseInt(String(p.id||"").slice(0,-4),36);return t>1.6e12&&t<Date.now()+864e5?t:0};
+  let outV=out,outS="all active policies";
+  if(ZC&&ZC.base!=null&&isFinite(ZC.base)){const since=BI.filter(b=>(b.created||0)>ZC.at).reduce((a,b)=>a+(Number(b.amount)||0),0)+allPays().filter(p=>tsOf(p)>ZC.at).reduce((a,p)=>a+(Number(p.amount)||0),0);
+    outV=Math.max(0,ZC.base-since);const sd=new Date(ZC.at);outS=`set ${sd.getDate()} ${sd.toLocaleDateString("en-GB",{month:"short"})}: ${Number(ZC.base).usd()}`+(since?` · −${since.usd()} paid since`:"")}
+  $("zmT").textContent=mn;$("zmC").textContent=(tot+btot).usd();$("zmN").textContent=`${rec.length} payment${rec.length===1?"":"s"} · ${bm.length} bill${bm.length===1?"":"s"}`;$("zmO").textContent=outV.usd();$("zmOs").textContent=outS;
   $("zmNext").disabled=zpMon>=todayStr().slice(0,7);$("zmNext").style.opacity=$("zmNext").disabled?.35:1;
   $("zmL").textContent=`Who paid in ${mn}`;
-  $("zpRecent").innerHTML=rec.length?rec.map(p=>`<div class="zrr"><span>${esc(p.client||p.payer||"")}<small>${fmtD(p.date)}${p.type?" · "+esc(p.type):""}</small></span><b>${(Number(p.amount)||0).usd()}</b></div>`).join(""):'<div class="zpe2">No payments in this month.</div>';
+  const brs=bm.slice().sort((a,b)=>(b.created||0)-(a.created||0)).map(b=>`<div class="zrr" data-zbm="${esc(b.month)}"><span>${esc(b.name||"Bill")}<span class="bt">Bill</span><small>${b.date?fmtD(b.date):"Receipt photo"}</small></span><b>${b.amount!=null&&b.amount!==""?(Number(b.amount)||0).usd():"—"}</b></div>`).join("");
+  $("zpRecent").innerHTML=rec.length||brs?brs+rec.map(p=>`<div class="zrr"><span>${esc(p.client||p.payer||"")}<small>${fmtD(p.date)}${p.type?" · "+esc(p.type):""}</small></span><b>${(Number(p.amount)||0).usd()}</b></div>`).join(""):'<div class="zpe2">No payments in this month.</div>';
 }
 async function zpSave(full){
   const r=zpId&&rows.find(x=>x.id===zpId);if(!r||!db)return;
