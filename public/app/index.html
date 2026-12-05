@@ -894,7 +894,7 @@ details.zadv{background:var(--card);border:1px solid var(--bd);border-radius:14p
     const mx=Math.max(1,...mo.map(x=>x.n)),m6=mo.reduce((a,x)=>a+x.p,0);
     const S=(c,l,n,sub,go)=>`<button class="ag-s" style="--c:var(${c})" data-go="${go}"><span>${l}</span><b>${n}</b><small><em>${pc(n)}</em> of portfolio · ${sub}</small></button>`;
     const due=late.length+soon.length;
-    const nav=[["DAILY WORK",[["home","pf","Dashboard"],["cli","cli","Clients"],["pol","pol","Policies"],["ren","ren","Renewals",due],["pay","pay","Payments due",pf.length],["tgt","log","Daily plan"]]],["MONEY",[["cash","pay","Cash book"],["pf","pf","Portfolio"]]],["SETUP",[["db","db","Customer database"],["set","set","Settings"]]]];
+    const nav=[["DAILY WORK",[["home","pf","Dashboard"],["cli","cli","Clients"],["pol","pol","Policies"],["ren","ren","Renewals",due],["pay","pay","Payments due",pf.length],["tgt","log","Daily plan"]]],["MONEY",[["cash","pay","Cash book"],["bills","log","Bills (receipt photos)"],["pf","pf","Portfolio"]]],["SETUP",[["db","db","Customer database"],["set","set","Settings"]]]];
     const list=soon.slice(0,3).map(x=>`<button class="ag-li" data-go="ren"><div><b>${E(x.r.name)}</b><small>${E([x.r.type,x.r.company].filter(Boolean).join(" · ")||"Policy")} · ends ${nice(String(exp(x.r)).slice(0,10))}</small></div><span class="tag ${x.d<=7?"o":"g"}" style="background:${x.d<=7?"var(--orgbg)":"var(--grnbg)"};color:${x.d<=7?"var(--org)":"var(--grn)"}">${x.d===0?"Today":x.d+" days"}</span></button>`).join("");
     const owl=pf.slice().sort((a,b)=>(Number(b.premium)-paidOf(b))-(Number(a.premium)-paidOf(a))).slice(0,4).map(r=>`<button class="ag-li" data-go="pay"><div><b>${E(r.name)}</b><small>${E([r.type,r.company].filter(Boolean).join(" · ")||"Policy")}</small></div><strong style="color:var(--agr)">${M(Number(r.premium)-paidOf(r))}</strong></button>`).join("");
     return `
@@ -939,7 +939,7 @@ details.zadv{background:var(--card);border:1px solid var(--bd);border-radius:14p
       ${owl?`<div class="ag-ls">${owl}</div>`:`<div class="za-empty" style="padding-top:14px">Every policy is fully paid.</div>`}
     </div>
     ${list?`<div class="ag-h"><div><b>Coming up for renewal</b><small>Next 30 days.</small></div><button data-go="ren">All</button></div><div class="ag-box" style="padding:4px 14px">${list}</div>`:""}
-    <nav class="ag-nav" aria-label="All sections">${nav.map(([h,it])=>`<h4>${h}</h4>`+it.map(([k,ic,l,b])=>`<button data-go="${k}" class="${k==="home"?"on":""}">${I[ic]||I.pol}${l}${b?`<em>${b}</em>`:""}</button>`).join("")).join("")}</nav>`}
+    <nav class="ag-nav" aria-label="All sections">${nav.map(([h,it])=>`<h4>${h}</h4>`+it.map(([k,ic,l,b])=>`<button ${k==="bills"?'data-zbo="1"':`data-go="${k}"`} class="${k==="home"?"on":""}">${I[ic]||I.pol}${l}${b?`<em>${b}</em>`:""}</button>`).join("")).join("")}</nav>`}
   function render(){
     const lay=document.documentElement.dataset.lay,box=document.getElementById("zAlt");if(!box)return;
     box.classList.toggle("ag",lay==="agency");
@@ -1027,10 +1027,10 @@ details.zadv{background:var(--card);border:1px solid var(--bd);border-radius:14p
   <div class="zseg"><button type="button" data-go="cash">Cash Book</button><button type="button" data-go="pay" class="on">Client payments &amp; commission</button></div>
   <style>
   /* Bills — receipt photos per month, Notes-style page */
-  #zbCard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:0;padding:12px 14px;margin:0 0 12px;border-radius:14px;background:var(--card);border:1px solid var(--bd);color:var(--tx);box-shadow:none}
-  #zbCard .th{display:flex;flex:none}#zbCard .th img,#zbCard .th i{width:40px;height:52px;object-fit:cover;border-radius:6px;border:2px solid var(--card);background:var(--soft,var(--bg));margin-left:-14px;box-shadow:0 2px 6px rgba(0,0,0,.15)}#zbCard .th :first-child{margin-left:0}
-  #zbCard .th i{display:grid;place-items:center;font-style:normal;color:var(--mu);font-size:20px}
-  #zbCard div.tx{flex:1;min-width:0}#zbCard b{display:block;font-size:15.5px}#zbCard small{display:block;font-size:12.5px;color:var(--mu)}#zbCard strong{font-size:17px;white-space:nowrap}#zbCard em{font-style:normal;color:var(--mu);font-size:20px}
+  .zbCard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:0;padding:12px 14px;margin:0 0 12px;border-radius:14px;background:var(--card);border:1px solid var(--bd);color:var(--tx);box-shadow:none}
+  .zbCard .th{display:flex;flex:none}.zbCard .th img,.zbCard .th i{width:40px;height:52px;object-fit:cover;border-radius:6px;border:2px solid var(--card);background:var(--soft,var(--bg));margin-left:-14px;box-shadow:0 2px 6px rgba(0,0,0,.15)}.zbCard .th :first-child{margin-left:0}
+  .zbCard .th i{display:grid;place-items:center;font-style:normal;color:var(--mu);font-size:20px}
+  .zbCard div.tx{flex:1;min-width:0}.zbCard b{display:block;font-size:15.5px}.zbCard small{display:block;font-size:12.5px;color:var(--mu)}.zbCard strong{font-size:17px;white-space:nowrap}.zbCard em{font-style:normal;color:var(--mu);font-size:20px}
   #zBills{position:fixed;inset:0;z-index:90;background:#fff;color:#1c1c1e;overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif}
   :root[data-theme="dark"] #zBills{background:#1c1c1e;color:#f2f2f7}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #zBills{background:#1c1c1e;color:#f2f2f7}}
@@ -1062,7 +1062,7 @@ details.zadv{background:var(--card);border:1px solid var(--bd);border-radius:14p
   #zbView button{position:fixed;top:max(12px,env(safe-area-inset-top));right:14px;width:46px;height:46px;min-height:0;padding:0;border-radius:50%!important;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:22px;box-shadow:none}
   #zbView p{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#ddd;font-size:13px;margin:0;pointer-events:none}
   </style>
-  <button type="button" id="zbCard" data-zbo="1"><span class="th" id="zbTh"><i>+</i></span><div class="tx"><b id="zbT">Bills</b><small id="zbS">Receipt photos for this month</small></div><strong id="zbA"></strong><em>›</em></button>
+  <button type="button" class="zbCard" data-zbo="1"><span class="th zbTh"><i>+</i></span><div class="tx"><b class="zbT">Bills</b><small class="zbS">Receipt photos for this month</small></div><strong class="zbA"></strong><em>›</em></button>
   <div id="zBills" role="dialog" aria-label="Bills">
     <div class="bt"><button class="ci" type="button" id="zbBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="sp"></span><button class="ci" type="button" id="zbPrev" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ci" type="button" id="zbNext" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
     <div class="wrap"><h1 id="zbH"></h1><div class="tot" id="zbTot"></div><div class="msg" id="zbMsg"></div><div id="zbList"></div></div>
@@ -1082,8 +1082,8 @@ details.zadv{background:var(--card);border:1px solid var(--bd);border-radius:14p
     const TR='<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
     const mine=()=>items.filter(i=>i.month===month).sort((a,b)=>(a.created||0)-(b.created||0));
     function card(){const L=items.filter(i=>i.month===nowM()).sort((a,b)=>(a.created||0)-(b.created||0)),t=L.reduce((a,i)=>a+(Number(i.amount)||0),0);
-      el("zbT").textContent=mName(nowM());el("zbS").textContent=L.length?L.length+(L.length===1?" photo":" photos")+" · tap to open":"Tap to add receipt photos";el("zbA").textContent=L.length?M(t):"";
-      el("zbTh").innerHTML=L.length?L.slice(-3).map(i=>`<img src="/_blob/${encodeURIComponent(i.fileId)}" alt="">`).join(""):"<i>+</i>"}
+      const Q=(c,f)=>document.querySelectorAll("."+c).forEach(f);Q("zbT",x=>x.textContent=mName(nowM()));Q("zbS",x=>x.textContent=L.length?L.length+(L.length===1?" photo":" photos")+" · tap to open":"Tap to add receipt photos");Q("zbA",x=>x.textContent=L.length?M(t):"");
+      const th=L.length?L.slice(-3).map(i=>`<img src="/_blob/${encodeURIComponent(i.fileId)}" alt="">`).join(""):"<i>+</i>";Q("zbTh",x=>{if(x.dataset.k!==th){x.dataset.k=th;x.innerHTML=th}})}
     function render(){card();if(!el("zBills").classList.contains("on"))return;
       const L=mine(),t=L.reduce((a,i)=>a+(Number(i.amount)||0),0),miss=L.filter(i=>!(Number(i.amount)>0)).length;
       el("zbH").textContent=mName(month);
@@ -1092,7 +1092,7 @@ details.zadv{background:var(--card);border:1px solid var(--bd);border-radius:14p
       el("zbList").innerHTML=L.length?L.map(i=>`<div class="bl"><img src="/_blob/${encodeURIComponent(i.fileId)}" alt="Bill" data-zbv="${E(i.fileId)}">
         <div class="bm"><label><span>$</span><input type="number" inputmode="decimal" step="any" min="0" placeholder="Amount" value="${i.amount!=null&&i.amount!==""?E(i.amount):""}" data-zbf="amount" data-id="${E(i.id)}" aria-label="Amount"></label><input class="nm" placeholder="Name (optional)" value="${E(i.name||"")}" data-zbf="name" data-id="${E(i.id)}" aria-label="Name"><button type="button" data-zbd="${E(i.id)}" aria-label="Delete">${TR}</button></div>
         <div class="rd">${reading[i.id]?"Reading the amount…":E(i.note||"")}</div></div>`).join(""):`<div class="em">No bills for ${E(mName(month).replace(" Bills",""))} yet.<br>Tap + to add photos.</div>`}
-    function open(){el("zBills").classList.add("on");document.documentElement.style.overflow="hidden";render()}
+    function open(){["zBills","zbView"].forEach(id=>{const n=el(id);if(n&&n.parentNode!==document.body)document.body.appendChild(n)});el("zBills").classList.add("on");document.documentElement.style.overflow="hidden";render()}
     function close(){el("zBills").classList.remove("on");document.documentElement.style.overflow="";card()}
     /* read the receipt: amount on the USD line, name after "Received from", date */
     function loadOCR(){return window.Tesseract?Promise.resolve(window.Tesseract):new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";sc.onload=()=>res(window.Tesseract);sc.onerror=()=>rej(new Error("load"));document.head.appendChild(sc)})}
@@ -1768,6 +1768,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=month]::-webkit-date-an
 <div id="tabCash" style="display:none">
   <div class="sech"><button class="g" data-go="home" style="padding:6px 12px;font-size:13px">← Home</button><h2>Cash Book</h2></div>
   <div class="zseg"><button type="button" data-go="cash" class="on">Cash Book</button><button type="button" data-go="pay">Client payments &amp; commission</button></div>
+  <button type="button" class="zbCard" data-zbo="1"><span class="th zbTh"><i>+</i></span><div class="tx"><b class="zbT">Bills</b><small class="zbS">Receipt photos for this month</small></div><strong class="zbA"></strong><em>›</em></button>
   <div class="zk-card">
     <div class="zk-h"><span>Month total</span><input type="month" id="zkMonth"></div>
     <div class="zk-sum" id="zkSum"></div>
